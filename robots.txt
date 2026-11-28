@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fabien-pierret.github.io/trialguard-biotech/llms.txt
