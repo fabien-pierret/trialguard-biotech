@@ -185,9 +185,12 @@ def fetch_openfda_faers_summary(drug_name: str, api_key: Optional[str] = None) -
     key = api_key or os.environ.get("FDA_API_KEY")
     key_param = f"&api_key={urllib.parse.quote(key)}" if key else ""
 
+    safe_chars = ':+:"'
+
     def _count(extra: str = "") -> int:
         search = f"{q}+AND+{extra}" if extra else q
-        url = f"https://api.fda.gov/drug/event.json?search={urllib.parse.quote(search, safe=':+:\"')}&limit=1{key_param}"
+        encoded = urllib.parse.quote(search, safe=safe_chars)
+        url = f"https://api.fda.gov/drug/event.json?search={encoded}&limit=1{key_param}"
         data = _http_get_json(url, timeout=15, retries=1)
         if not data:
             return 0
@@ -200,8 +203,9 @@ def fetch_openfda_faers_summary(drug_name: str, api_key: Optional[str] = None) -
     top_reactions: List[Dict[str, Any]] = []
     severe_organ_count = 0
     if total > 0:
+        encoded_q = urllib.parse.quote(q, safe=safe_chars)
         url_rx = (
-            f"https://api.fda.gov/drug/event.json?search={urllib.parse.quote(q, safe=':+:\"')}"
+            f"https://api.fda.gov/drug/event.json?search={encoded_q}"
             f"&count=patient.reaction.reactionmeddrapt.exact&limit=10{key_param}"
         )
         rx_data = _http_get_json(url_rx, timeout=15, retries=1)
