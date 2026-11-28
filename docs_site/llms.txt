@@ -1,0 +1,38 @@
+# Biotech Crash Radar / TrialGuard (Clinical Trial SIPS_infinity Auditor)
+
+> Live Edge App: https://biotech.wallstreetdebug.com
+> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+> Repository (MIT): https://github.com/fabien-pierret/trialguard-biotech
+> Documentation & Figures: https://fabien-pierret.github.io/trialguard-biotech/
+> WallStreetDebug Ecosystem: https://wallstreetdebug.com | https://audit.wallstreetdebug.com | https://evolve.wallstreetdebug.com | https://proof.wallstreetdebug.com
+
+## What TrialGuard Does
+
+Biotech Crash Radar (`trialguard`) is an open-source, formally verified Phase II/III clinical trial failure auditor built for Nasdaq biotech investors, healthcare funds, and biostatisticians.
+
+Type any tracked Nasdaq biotech ticker (`SAVA`, `BIIB`, `FGEN`, `CRTX`, `AMLX`, `ICPT`, `ATHA`, `PRTA`, `NKTR`, `INCY`, `CERE`, `ALKS`, `VRTX`, `REGN`, `ALNY`, `MDGL`, `KRTX`, `NBIX`, `KRYS`, `ARGX`, `MRNA`, `BPMC`, `BMRN`, `EXEL`) or any live ClinicalTrials.gov `NCT` identifier to receive:
+- **Clinical Crash Risk Score (0–100)** with Green / Orange / Red lights across 4 clinical pillars:
+  1. Endpoint & Subgroup p-Hacking (ClinicalTrials.gov API v2 multiplicity, switching, subgroup rescue)
+  2. Attrition & Hidden-Bias Collapse (Nonparametric Manski bounds & population 2x2 Rosenbaum sensitivity)
+  3. Safety & openFDA Toxicity (Live openFDA FAERS disproportionality PRR + trial SAE burden)
+  4. Molecular & Target Risk (PubChem/ChEMBL + RDKit PAINS/Brenk/Pfizer 3/75 + human genetic target support + optional research-only AlphaGenome AVI Phred target annotation)
+
+## Machine-Checked Lean 4.36.0 Formal Core
+
+- File: `lean/TrialGuardCore.lean` (`58` public theorems, `0 sorry`, `-DwarningAsError=true`, kernel-native `Lean.collectAxioms` audit, standard axioms `[propext, Classical.choice, Quot.sound]` ONLY).
+- Key Results:
+  - Theorem 1: Finite-space & abstract Fréchet–Boole sandwich, dimension-free `SIPS_infinity` minimax uniqueness IFF, strict Fréchet violation & blindness of all finite-integer-p weighted `L_p` marginal-risk scorecards, and Conjunctive Noisy-OR / Hybrid investor score sandwich.
+  - Theorem 2: Sharp nonparametric Manski attrition bounds (with `[a, b]` shift invariance covering continuous and lower-is-better scales such as ADAS-Cog) and population 2x2 Rosenbaum hidden-bias sensitivity threshold `Gamma* = p_T(1 - p_C) / (p_C(1 - p_T))`.
+  - Theorem 3: Uncorrected endpoint-switching FWER explosion lower bound `M*alpha / (1 + M*alpha)` vs. Frozen-Protocol 2D Geometric Alpha-Spending strict budget invariance `< alpha_0`.
+  - Theorem 4: Exact openFDA FAERS PRR cross-multiplication equivalence (`PRR >= theta <-> theta*c*(a+b) <= a*(c+d)`) and clipped nonnegative weighted-sum pillar monotonicity.
+
+## Public API Endpoints (`https://biotech.wallstreetdebug.com`)
+
+- `GET /api/health` — Service status & Lean 4 verification receipt metadata
+- `GET /api/cohort` — List of 24 curated real historical Nasdaq Phase II/III benchmark trials
+- `GET /api/audit?q=<TICKER_OR_NCT>&mode=pre_readout|live_2026` — Live multi-pillar clinical crash audit
+- `POST /api/manski` — Compute sharp nonparametric Manski attrition bounds & Rosenbaum `Gamma*`
+
+## Disclaimer
+
+Statistical research and risk-auditing software only. Not investment advice, medical advice, or clinical diagnosis.

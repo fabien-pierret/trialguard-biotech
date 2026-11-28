@@ -1,0 +1,60 @@
+{
+  "wave": 1,
+  "slug": "vague_1_biotech_crash_radar_minimax",
+  "account": "@Jeff2k3y",
+  "title": "Why Weighted Averages Miss -83% Phase III Biotech Crashes (And How Lean 4 Fixes It)",
+  "cover": "01_couverture_5x2.png",
+  "figures": [
+    "fig1_frechet_minimax_vs_lp_dilution.png",
+    "fig4_nasdaq_24_retrospective_benchmark.png"
+  ],
+  "post_count": 9,
+  "post1_has_link": false,
+  "posts": [
+    {
+      "post": 1,
+      "x_weighted_chars": 269,
+      "has_link": false
+    },
+    {
+      "post": 2,
+      "x_weighted_chars": 252,
+      "has_link": false
+    },
+    {
+      "post": 3,
+      "x_weighted_chars": 253,
+      "has_link": false
+    },
+    {
+      "post": 4,
+      "x_weighted_chars": 260,
+      "has_link": false
+    },
+    {
+      "post": 5,
+      "x_weighted_chars": 262,
+      "has_link": false
+    },
+    {
+      "post": 6,
+      "x_weighted_chars": 199,
+      "has_link": false
+    },
+    {
+      "post": 7,
+      "x_weighted_chars": 251,
+      "has_link": false
+    },
+    {
+      "post": 8,
+      "x_weighted_chars": 211,
+      "has_link": false
+    },
+    {
+      "post": 9,
+      "x_weighted_chars": 228,
+      "has_link": true
+    }
+  ]
+}

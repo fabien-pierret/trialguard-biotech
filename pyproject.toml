@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trialguard"
+version = "0.1.0"
+description = "Formally Verified Minimax SIPS_infinity Clinical Trial Auditor (Manski-Rosenbaum attrition bounds, ClinicalTrials.gov API v2, openFDA FAERS, RDKit/ChEMBL & AlphaGenome AVI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Fabien Pierret"}
+]
+keywords = [
+    "clinical-trials",
+    "biotech",
+    "minimax",
+    "manski-bounds",
+    "rosenbaum-sensitivity",
+    "pharmacovigilance",
+    "openfda",
+    "cheminformatics",
+    "lean4",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+chem = ["rdkit>=2024.3.1"]
+dev = ["pytest>=8.0", "numpy>=1.26", "matplotlib>=3.8", "scipy>=1.12"]
+
+[project.scripts]
+trialguard = "trialguard.cli:main"
+
+[project.urls]
+Homepage = "https://biotech.wallstreetdebug.com"
+Repository = "https://github.com/fabien-pierret/trialguard-biotech"
+Documentation = "https://fabien-pierret.github.io/trialguard-biotech/"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trialguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,2610 @@
+{
+  "project": "TrialGuard (Projet D \u2014 Biotech Crash Radar)",
+  "generated_utc": "2026-11-27",
+  "elapsed_seconds": 1.44,
+  "harvest_sha256": "c97df839ac8d4b63a6e047b27c0d3c89be6ec636fab6259856174922602dad54",
+  "exp1_minimax_vs_lp": {
+    "n_hazards": 1500,
+    "n_clean": 500,
+    "eval_threshold": 0.6,
+    "metrics_at_060": {
+      "L1_linear": {
+        "bypass_rate_at_060": 1.0,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 1.0,
+        "mean_hazard_score": 0.2708,
+        "mean_clean_score": 0.1103
+      },
+      "L2_quadratic": {
+        "bypass_rate_at_060": 1.0,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 1.0,
+        "mean_hazard_score": 0.4418,
+        "mean_clean_score": 0.1191
+      },
+      "L3_cubic": {
+        "bypass_rate_at_060": 0.809333,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 1.0,
+        "mean_hazard_score": 0.5509,
+        "mean_clean_score": 0.1258
+      },
+      "SIPS_inf_minimax": {
+        "bypass_rate_at_060": 0.0,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 0.0,
+        "mean_hazard_score": 0.8738,
+        "mean_clean_score": 0.1637
+      },
+      "Noisy_OR": {
+        "bypass_rate_at_060": 0.0,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 0.0,
+        "mean_hazard_score": 0.8985,
+        "mean_clean_score": 0.3733
+      },
+      "TrialGuard_Hybrid": {
+        "bypass_rate_at_060": 0.0,
+        "false_alarm_at_060": 0.0,
+        "frechet_violation_rate": 0.0,
+        "mean_hazard_score": 0.8861,
+        "mean_clean_score": 0.2685
+      }
+    }
+  },
+  "exp2_manski_rosenbaum": {
+    "critical_gamma_examples": {
+      "SAVA": 1.62,
+      "ATHA": 1.272,
+      "MDGL": 4.195,
+      "VRTX": 20.753
+    }
+  },
+  "exp3_fwer_alpha_spending": {
+    "n_replicates": 500,
+    "alpha0": 0.05,
+    "gamma": 0.6,
+    "m14_uncorr_emp": 0.47,
+    "m14_uncorr_theo": 0.5123,
+    "m14_bern_lb": 0.4118,
+    "m14_frozen_emp": 0.032,
+    "m20_uncorr_emp": 0.624,
+    "m20_frozen_emp": 0.032,
+    "m20_budget_ceiling": 0.049998
+  },
+  "exp456_nasdaq_24_benchmark": {
+    "cohort_size": 24,
+    "small_molecules_rdkit_profiled": 14,
+    "pre_readout_summary": {
+      "TrialGuard_Hybrid_H05": {
+        "auroc": 1.0,
+        "brier": 0.0634,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 54.49
+      },
+      "TrialGuard_Minimax_SIPSinf": {
+        "auroc": 1.0,
+        "brier": 0.0501,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 54.49
+      },
+      "TrialGuard_NoisyOR": {
+        "auroc": 1.0,
+        "brier": 0.0925,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.0833,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 1,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 54.71
+      },
+      "Baseline_L1_Linear": {
+        "auroc": 1.0,
+        "brier": 0.0778,
+        "crash_recall_at_060": 0.6667,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 8,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -55.36,
+        "mean_passed_portfolio_return_pct": 27.29
+      },
+      "Baseline_L2_Quadratic": {
+        "auroc": 1.0,
+        "brier": 0.0705,
+        "crash_recall_at_060": 0.9167,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 11,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -52.47,
+        "mean_passed_portfolio_return_pct": 43.92
+      },
+      "l1_frechet_violations_of_24": 24,
+      "l2_frechet_violations_of_24": 24
+    },
+    "live_registry_summary": {
+      "TrialGuard_Hybrid_H05": {
+        "auroc": 0.9444,
+        "brier": 0.1125,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.1667,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 2,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 33.37
+      },
+      "TrialGuard_Minimax_SIPSinf": {
+        "auroc": 0.9236,
+        "brier": 0.0973,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.1667,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 2,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 33.37
+      },
+      "TrialGuard_NoisyOR": {
+        "auroc": 0.9792,
+        "brier": 0.1412,
+        "crash_recall_at_060": 1.0,
+        "false_alarm_at_060": 0.25,
+        "crashes_flagged_of_12": 12,
+        "successes_false_alarm_of_12": 3,
+        "mean_avoided_crash_return_pct": -55.02,
+        "mean_passed_portfolio_return_pct": 35.5
+      },
+      "Baseline_L1_Linear": {
+        "auroc": 1.0,
+        "brier": 0.08,
+        "crash_recall_at_060": 0.75,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 9,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -51.76,
+        "mean_passed_portfolio_return_pct": 30.63
+      },
+      "Baseline_L2_Quadratic": {
+        "auroc": 1.0,
+        "brier": 0.0788,
+        "crash_recall_at_060": 0.9167,
+        "false_alarm_at_060": 0.0,
+        "crashes_flagged_of_12": 11,
+        "successes_false_alarm_of_12": 0,
+        "mean_avoided_crash_return_pct": -52.47,
+        "mean_passed_portfolio_return_pct": 43.92
+      },
+      "l1_frechet_violations_of_24": 24,
+      "l2_frechet_violations_of_24": 24
+    },
+    "pre_readout_trials": [
+      {
+        "trial": {
+          "ticker": "SAVA",
+          "company": "Cassava Sciences",
+          "nct_id": "NCT04994483",
+          "drug_name": "Simufilam",
+          "modality": "small_molecule",
+          "indication": "Alzheimer Disease",
+          "outcome_label": "CRASH",
+          "readout_year": 2024,
+          "event_return_pct": -83.8,
+          "enrollment": 804,
+          "has_results": true
+        },
+        "crash_risk_score": 100,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (100/100): Driven by Endpoint & Subgroup p-Hacking (100%). High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+        "dominant_pillar": {
+          "key": "r1",
+          "name": "Endpoint & Subgroup p-Hacking",
+          "risk": 1.0,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 1.0,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 2 primary, 5 secondary (effective multiplicity M_eff=22, Sidak null FWER=67.6%).",
+              "Protocol / primary endpoint switching flags: 3 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal.",
+              "Phase III bet extrapolated from open-label or single-arm prior study without concurrent blinded control."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7208,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=28.0%, control=14.0% (Manski normalized width=21.0%).",
+              "Nonparametric ITT effect range: [-0.115, +0.305] vs observed +0.120 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.62 (vulnerability 1/Gamma*=0.62).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.25,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.12.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.62,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (30 chars).",
+              "RDKit physicochemical profile: MW=259.4, cLogP=1.04, TPSA=35.6 A^2, QED=0.86, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 1.0,
+          "noisy_or_conjunctive": 1.0,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 1.0,
+          "l1_linear_baseline": 0.6477,
+          "l2_quadratic_baseline": 0.701151,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.2308,
+          "ct_live_d_c": 0.1895,
+          "ct_live_sae_t": 0.1303,
+          "ct_live_sae_c": 0.0905,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": "CN1CCC2(CC1)NCC(=O)N2Cc1ccccc1",
+          "chembl_id": "CHEMBL4650230",
+          "rdkit": {
+            "mw": 259.353,
+            "clogp": 1.04,
+            "tpsa": 35.6,
+            "qed": 0.8618,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "BIIB",
+          "company": "Biogen",
+          "nct_id": "NCT02477800",
+          "drug_name": "Aducanumab",
+          "modality": "biologic",
+          "indication": "Early Alzheimer Disease",
+          "outcome_label": "CRASH",
+          "readout_year": 2019,
+          "event_return_pct": -29.2,
+          "enrollment": 1653,
+          "has_results": true
+        },
+        "crash_risk_score": 90,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (90/100): Driven by Attrition & Hidden-Bias Collapse (81%). Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+        "dominant_pillar": {
+          "key": "r2",
+          "name": "Attrition & Hidden-Bias Collapse",
+          "risk": 0.8146,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.68,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 3 secondary (effective multiplicity M_eff=13, Sidak null FWER=48.7%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.8146,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=34.0%, control=22.0% (Manski normalized width=28.0%).",
+              "Nonparametric ITT effect range: [-0.222, +0.338] vs observed +0.080 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.38 (vulnerability 1/Gamma*=0.73).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.6125,
+            "light": "RED",
+            "headline": "Severe toxicity / clinical-hold risk: high organ-toxicity, ARIA, hepatic, or FAERS disproportionality signal.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.41.",
+              "openFDA FAERS: 4 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.8146,
+          "noisy_or_conjunctive": 0.97816,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.89638,
+          "l1_linear_baseline": 0.539275,
+          "l2_quadratic_baseline": 0.613113,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.4811,
+          "ct_live_d_c": 0.4037,
+          "ct_live_sae_t": 0.1416,
+          "ct_live_sae_c": 0.1296,
+          "faers_total": 104,
+          "faers_fatal": 7,
+          "smiles": null,
+          "chembl_id": "CHEMBL3039540",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "FGEN",
+          "company": "FibroGen",
+          "nct_id": "NCT03955146",
+          "drug_name": "Pamrevlumab",
+          "modality": "biologic",
+          "indication": "Idiopathic Pulmonary Fibrosis",
+          "outcome_label": "CRASH",
+          "readout_year": 2023,
+          "event_return_pct": -83.0,
+          "enrollment": 393,
+          "has_results": true
+        },
+        "crash_risk_score": 88,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (88/100): Driven by Attrition & Hidden-Bias Collapse (79%). Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+        "dominant_pillar": {
+          "key": "r2",
+          "name": "Attrition & Hidden-Bias Collapse",
+          "risk": 0.7924,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.68,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 2 primary, 6 secondary (effective multiplicity M_eff=15, Sidak null FWER=53.7%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7924,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=31.0%, control=24.0% (Manski normalized width=27.5%).",
+              "Nonparametric ITT effect range: [-0.197, +0.353] vs observed +0.110 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.56 (vulnerability 1/Gamma*=0.64).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.35,
+            "light": "ORANGE",
+            "headline": "Elevated safety monitoring signal requiring close dose-limiting toxicity review.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.20.",
+              "openFDA FAERS: 1 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.42,
+            "light": "ORANGE",
+            "headline": "Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.7924,
+          "noisy_or_conjunctive": 0.974955,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.883678,
+          "l1_linear_baseline": 0.5606,
+          "l2_quadratic_baseline": 0.589321,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.2222,
+          "ct_live_d_c": 0.2343,
+          "ct_live_sae_t": 0.3256,
+          "ct_live_sae_c": 0.2683,
+          "faers_total": 3,
+          "faers_fatal": 1,
+          "smiles": null,
+          "chembl_id": "CHEMBL2109377",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "CRTX",
+          "company": "Cortexyme",
+          "nct_id": "NCT03823404",
+          "drug_name": "Atuzaginstat",
+          "modality": "small_molecule",
+          "indication": "Alzheimer Disease",
+          "outcome_label": "CRASH",
+          "readout_year": 2021,
+          "event_return_pct": -76.8,
+          "enrollment": 643,
+          "has_results": true
+        },
+        "crash_risk_score": 88,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (88/100): Driven by Attrition & Hidden-Bias Collapse (77%). Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+        "dominant_pillar": {
+          "key": "r2",
+          "name": "Attrition & Hidden-Bias Collapse",
+          "risk": 0.7731,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.68,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 2 primary, 3 secondary (effective multiplicity M_eff=14, Sidak null FWER=51.2%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7731,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=35.0%, control=15.0% (Manski normalized width=25.0%).",
+              "Nonparametric ITT effect range: [-0.175, +0.325] vs observed +0.100 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.49 (vulnerability 1/Gamma*=0.67).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.75,
+            "light": "RED",
+            "headline": "Severe toxicity / clinical-hold risk: high organ-toxicity, ARIA, hepatic, or FAERS disproportionality signal.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.52.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.7,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (47 chars).",
+              "RDKit physicochemical profile: MW=386.4, cLogP=2.86, TPSA=81.4 A^2, QED=0.48, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 2."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.7731,
+          "noisy_or_conjunctive": 0.994554,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.883827,
+          "l1_linear_baseline": 0.725775,
+          "l2_quadratic_baseline": 0.726736,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.4009,
+          "ct_live_d_c": 0.2488,
+          "ct_live_sae_t": 0.1168,
+          "ct_live_sae_c": 0.0876,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": "NCCCC[C@H](NC(=O)C1CCCC1)C(=O)COc1c(F)ccc(F)c1F",
+          "chembl_id": "CHEMBL5095230",
+          "rdkit": {
+            "mw": 386.414,
+            "clogp": 2.86,
+            "tpsa": 81.4,
+            "qed": 0.4786,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 2,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "AMLX",
+          "company": "Amylyx Pharmaceuticals",
+          "nct_id": "NCT05021536",
+          "drug_name": "Sodium phenylbutyrate / Taurursodiol",
+          "modality": "small_molecule",
+          "indication": "Amyotrophic Lateral Sclerosis (ALS)",
+          "outcome_label": "CRASH",
+          "readout_year": 2024,
+          "event_return_pct": -82.2,
+          "enrollment": 664,
+          "has_results": false
+        },
+        "crash_risk_score": 87,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (87/100): Driven by Attrition & Hidden-Bias Collapse (75%). Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+        "dominant_pillar": {
+          "key": "r2",
+          "name": "Attrition & Hidden-Bias Collapse",
+          "risk": 0.7539,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.68,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 5 secondary (effective multiplicity M_eff=14, Sidak null FWER=51.2%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7539,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=25.0%, control=21.0% (Manski normalized width=23.0%).",
+              "Nonparametric ITT effect range: [-0.153, +0.307] vs observed +0.100 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.49 (vulnerability 1/Gamma*=0.67).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.325,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.18.",
+              "openFDA FAERS live counts: 20 reports (serious=50.0%, fatal=10.0%, severe-organ/fatal PRR=1.49)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.62,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (100 chars).",
+              "RDKit physicochemical profile: MW=499.7, cLogP=3.40, TPSA=123.9 A^2, QED=0.40, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.7539,
+          "noisy_or_conjunctive": 0.9798,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.86685,
+          "l1_linear_baseline": 0.594725,
+          "l2_quadratic_baseline": 0.616602,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": null,
+          "ct_live_d_c": null,
+          "ct_live_sae_t": null,
+          "ct_live_sae_c": null,
+          "faers_total": 47,
+          "faers_fatal": 5,
+          "smiles": "C[C@H](CCC(=O)NCCS(=O)(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+          "chembl_id": "CHEMBL272427",
+          "rdkit": {
+            "mw": 499.714,
+            "clogp": 3.4,
+            "tpsa": 123.9,
+            "qed": 0.3982,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "ICPT",
+          "company": "Intercept Pharmaceuticals",
+          "nct_id": "NCT02548351",
+          "drug_name": "Obeticholic acid",
+          "modality": "small_molecule",
+          "indication": "NASH / MASH Liver Fibrosis",
+          "outcome_label": "CRASH",
+          "readout_year": 2020,
+          "event_return_pct": -39.7,
+          "enrollment": 2477,
+          "has_results": true
+        },
+        "crash_risk_score": 95,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (95/100): Driven by Molecular & Target Risk (90%). High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.9,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.32,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 3 secondary (effective multiplicity M_eff=7, Sidak null FWER=30.2%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.713,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=29.0%, control=17.0% (Manski normalized width=23.0%).",
+              "Nonparametric ITT effect range: [-0.106, +0.354] vs observed +0.110 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.825,
+            "light": "RED",
+            "headline": "Severe toxicity / clinical-hold risk: high organ-toxicity, ARIA, hepatic, or FAERS disproportionality signal.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.58.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.9,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (93 chars).",
+              "RDKit physicochemical profile: MW=420.6, cLogP=5.11, TPSA=77.8 A^2, QED=0.58, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1.",
+              "ChEMBL drug safety warning / boxed-warning flag present."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.9,
+          "noisy_or_conjunctive": 0.996585,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.948292,
+          "l1_linear_baseline": 0.6895,
+          "l2_quadratic_baseline": 0.724809,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 1.0,
+          "ct_live_d_c": 1.0,
+          "ct_live_sae_t": 0.3337,
+          "ct_live_sae_c": 0.3006,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": "CC[C@@H]1C2C[C@H](O)CC[C@]2(C)[C@H]2CC[C@]3(C)[C@@H]([C@H](C)CCC(=O)O)CC[C@H]3[C@@H]2[C@@H]1O",
+          "chembl_id": "CHEMBL266340",
+          "rdkit": {
+            "mw": 420.634,
+            "clogp": 5.11,
+            "tpsa": 77.8,
+            "qed": 0.5772,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 1
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "ATHA",
+          "company": "Athira Pharma",
+          "nct_id": "NCT04488419",
+          "drug_name": "Fosgonimeton",
+          "modality": "small_molecule",
+          "indication": "Alzheimer Disease",
+          "outcome_label": "CRASH",
+          "readout_year": 2024,
+          "event_return_pct": -77.9,
+          "enrollment": 554,
+          "has_results": true
+        },
+        "crash_risk_score": 94,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (94/100): Driven by Molecular & Target Risk (88%). High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.88,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.76,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 3 secondary (effective multiplicity M_eff=16, Sidak null FWER=56.0%).",
+              "Protocol / primary endpoint switching flags: 3 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7715,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=26.0%, control=18.0% (Manski normalized width=22.0%).",
+              "Nonparametric ITT effect range: [-0.173, +0.267] vs observed +0.060 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.27 (vulnerability 1/Gamma*=0.79).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.2875,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.15.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.88,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (81 chars).",
+              "RDKit physicochemical profile: MW=584.7, cLogP=2.46, TPSA=197.2 A^2, QED=0.10, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 2.",
+              "Lipinski Rule-of-5 violations: 2."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.88,
+          "noisy_or_conjunctive": 0.995311,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.937656,
+          "l1_linear_baseline": 0.67475,
+          "l2_quadratic_baseline": 0.712367,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.3551,
+          "ct_live_d_c": 0.1606,
+          "ct_live_sae_t": 0.0491,
+          "ct_live_sae_c": 0.0688,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": "CCCCCC(=O)N[C@@H](Cc1ccc(OP(=O)(O)O)cc1)C(=O)N[C@H](C(=O)NCCCCCC(N)=O)[C@@H](C)CC",
+          "chembl_id": "CHEMBL5095419",
+          "rdkit": {
+            "mw": 584.651,
+            "clogp": 2.46,
+            "tpsa": 197.2,
+            "qed": 0.0992,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 2,
+            "lipinski_violations": 2
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "PRTA",
+          "company": "Prothena",
+          "nct_id": "NCT02312206",
+          "drug_name": "Birtamimab",
+          "modality": "biologic",
+          "indication": "AL Amyloidosis",
+          "outcome_label": "CRASH",
+          "readout_year": 2018,
+          "event_return_pct": -68.7,
+          "enrollment": 260,
+          "has_results": true
+        },
+        "crash_risk_score": 91,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (91/100): Driven by Endpoint & Subgroup p-Hacking (84%). High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+        "dominant_pillar": {
+          "key": "r1",
+          "name": "Endpoint & Subgroup p-Hacking",
+          "risk": 0.84,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.84,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 0 secondary (effective multiplicity M_eff=14, Sidak null FWER=51.2%).",
+              "Protocol / primary endpoint switching flags: 1 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal.",
+              "Phase III bet extrapolated from open-label or single-arm prior study without concurrent blinded control."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7815,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=27.0%, control=22.0% (Manski normalized width=24.5%).",
+              "Nonparametric ITT effect range: [-0.185, +0.305] vs observed +0.080 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.38 (vulnerability 1/Gamma*=0.73).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.425,
+            "light": "ORANGE",
+            "headline": "Elevated safety monitoring signal requiring close dose-limiting toxicity review.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.26.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.42,
+            "light": "ORANGE",
+            "headline": "Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.84,
+          "noisy_or_conjunctive": 0.988341,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.91417,
+          "l1_linear_baseline": 0.616625,
+          "l2_quadratic_baseline": 0.646793,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 1.0,
+          "ct_live_d_c": 1.0,
+          "ct_live_sae_t": 0.6769,
+          "ct_live_sae_c": 0.7,
+          "faers_total": 12,
+          "faers_fatal": 1,
+          "smiles": null,
+          "chembl_id": "CHEMBL3833345",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "NKTR",
+          "company": "Nektar Therapeutics",
+          "nct_id": "NCT03635983",
+          "drug_name": "Bempegaldesleukin",
+          "modality": "biologic",
+          "indication": "Metastatic Melanoma",
+          "outcome_label": "CRASH",
+          "readout_year": 2022,
+          "event_return_pct": -60.9,
+          "enrollment": 783,
+          "has_results": true
+        },
+        "crash_risk_score": 86,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (86/100): Driven by Attrition & Hidden-Bias Collapse (74%). Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+        "dominant_pillar": {
+          "key": "r2",
+          "name": "Attrition & Hidden-Bias Collapse",
+          "risk": 0.7383,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.68,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 3 primary, 13 secondary (effective multiplicity M_eff=15, Sidak null FWER=53.7%).",
+              "Protocol / primary endpoint switching flags: 2 prior amendment shift(s).",
+              "Phase III bet extrapolated from open-label or single-arm prior study without concurrent blinded control.",
+              "Elevated co-primary endpoint multiplicity (>=3 primary outcomes)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7383,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=24.0%, control=16.0% (Manski normalized width=20.0%).",
+              "Nonparametric ITT effect range: [-0.135, +0.265] vs observed +0.080 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.38 (vulnerability 1/Gamma*=0.73).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.65,
+            "light": "RED",
+            "headline": "Severe toxicity / clinical-hold risk: high organ-toxicity, ARIA, hepatic, or FAERS disproportionality signal.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.44.",
+              "openFDA FAERS live counts: 219 reports (serious=95.0%, fatal=14.2%, severe-organ/fatal PRR=1.79)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.42,
+            "light": "ORANGE",
+            "headline": "Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.7383,
+          "noisy_or_conjunctive": 0.983,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.86065,
+          "l1_linear_baseline": 0.622075,
+          "l2_quadratic_baseline": 0.633717,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.0255,
+          "ct_live_d_c": 0.0077,
+          "ct_live_sae_t": 0.4503,
+          "ct_live_sae_c": 0.4149,
+          "faers_total": 544,
+          "faers_fatal": 83,
+          "smiles": null,
+          "chembl_id": "CHEMBL4298058",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "INCY",
+          "company": "Incyte",
+          "nct_id": "NCT02752074",
+          "drug_name": "Epacadostat",
+          "modality": "small_molecule",
+          "indication": "Unresectable Melanoma",
+          "outcome_label": "CRASH",
+          "readout_year": 2018,
+          "event_return_pct": -22.9,
+          "enrollment": 706,
+          "has_results": true
+        },
+        "crash_risk_score": 88,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (88/100): Driven by Molecular & Target Risk (78%). High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.78,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.48,
+            "light": "ORANGE",
+            "headline": "Moderate endpoint multiplicity or protocol-amendment drift detected.",
+            "evidence": [
+              "Registered outcomes: 2 primary, 8 secondary (effective multiplicity M_eff=10, Sidak null FWER=40.1%).",
+              "Protocol / primary endpoint switching flags: 1 prior amendment shift(s).",
+              "Phase III bet extrapolated from open-label or single-arm prior study without concurrent blinded control."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.6814,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=22.0%, control=15.0% (Manski normalized width=18.5%).",
+              "Nonparametric ITT effect range: [-0.070, +0.300] vs observed +0.140 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.76 (vulnerability 1/Gamma*=0.57).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.375,
+            "light": "ORANGE",
+            "headline": "Elevated safety monitoring signal requiring close dose-limiting toxicity review.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.22.",
+              "openFDA FAERS live counts: 17 reports (serious=100.0%, fatal=5.9%, severe-organ/fatal PRR=1.04)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.78,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (45 chars).",
+              "RDKit physicochemical profile: MW=438.2, cLogP=0.42, TPSA=167.8 A^2, QED=0.14, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 5."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.78,
+          "noisy_or_conjunctive": 0.97722,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.87861,
+          "l1_linear_baseline": 0.5791,
+          "l2_quadratic_baseline": 0.600777,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.4407,
+          "ct_live_d_c": 0.4062,
+          "ct_live_sae_t": 0.2805,
+          "ct_live_sae_c": 0.2841,
+          "faers_total": 58,
+          "faers_fatal": 9,
+          "smiles": "NS(=O)(=O)NCCNc1nonc1/C(=N/O)Nc1ccc(F)c(Br)c1",
+          "chembl_id": "CHEMBL3545369",
+          "rdkit": {
+            "mw": 438.239,
+            "clogp": 0.42,
+            "tpsa": 167.8,
+            "qed": 0.1363,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 5,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "CERE",
+          "company": "Cerevel / AbbVie",
+          "nct_id": "NCT05227690",
+          "drug_name": "Emraclidine",
+          "modality": "small_molecule",
+          "indication": "Schizophrenia",
+          "outcome_label": "CRASH",
+          "readout_year": 2024,
+          "event_return_pct": -12.6,
+          "enrollment": 385,
+          "has_results": true
+        },
+        "crash_risk_score": 89,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (89/100): Driven by Molecular & Target Risk (80%). High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.8,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.56,
+            "light": "ORANGE",
+            "headline": "Moderate endpoint multiplicity or protocol-amendment drift detected.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 13 secondary (effective multiplicity M_eff=12, Sidak null FWER=46.0%).",
+              "Protocol / primary endpoint switching flags: 1 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7927,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=29.0%, control=25.0% (Manski normalized width=27.0%).",
+              "Nonparametric ITT effect range: [-0.197, +0.343] vs observed +0.100 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.49 (vulnerability 1/Gamma*=0.67).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.275,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.14.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.8,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (53 chars).",
+              "RDKit physicochemical profile: MW=390.4, cLogP=3.48, TPSA=49.3 A^2, QED=0.81, Pfizer 3/75 toxicity zone=YES.",
+              "Pfizer 3/75 alert (cLogP > 3 & TPSA < 75 A^2): elevated in vivo toxicity risk (Hughes et al. 2008).",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.8,
+          "noisy_or_conjunctive": 0.986774,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.893387,
+          "l1_linear_baseline": 0.606925,
+          "l2_quadratic_baseline": 0.643739,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.3047,
+          "ct_live_d_c": 0.3359,
+          "ct_live_sae_t": 0.0312,
+          "ct_live_sae_c": 0.0156,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": "Cc1cc(C)c2c(n1)CN(C(=O)CC1CN(c3ccnc(C(F)(F)F)c3)C1)C2",
+          "chembl_id": "CHEMBL5314557",
+          "rdkit": {
+            "mw": 390.409,
+            "clogp": 3.48,
+            "tpsa": 49.3,
+            "qed": 0.8053,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "ALKS",
+          "company": "Alkermes",
+          "nct_id": "NCT02218008",
+          "drug_name": "Buprenorphine / Samidorphan",
+          "modality": "small_molecule",
+          "indication": "Major Depressive Disorder",
+          "outcome_label": "CRASH",
+          "readout_year": 2018,
+          "event_return_pct": -22.5,
+          "enrollment": 407,
+          "has_results": true
+        },
+        "crash_risk_score": 92,
+        "overall_light": "RED",
+        "action_summary": "HIGH CRASH RISK (92/100): Driven by Endpoint & Subgroup p-Hacking (84%). High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+        "dominant_pillar": {
+          "key": "r1",
+          "name": "Endpoint & Subgroup p-Hacking",
+          "risk": 0.84,
+          "light": "RED"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.84,
+            "light": "RED",
+            "headline": "High p-hacking / post-selection alert: prior signal relies on subgroup rescue, open-label bias, or endpoint switching.",
+            "evidence": [
+              "Registered outcomes: 3 primary, 3 secondary (effective multiplicity M_eff=18, Sidak null FWER=60.3%).",
+              "Protocol / primary endpoint switching flags: 3 prior amendment shift(s).",
+              "Prior Phase II/III readout relied on post-hoc subgroup rescue after weak or missed ITT signal.",
+              "Elevated co-primary endpoint multiplicity (>=3 primary outcomes)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.7689,
+            "light": "RED",
+            "headline": "Efficacy mirage alert: dropout or selection bias is wide enough to erase the apparent treatment effect.",
+            "evidence": [
+              "Arm dropout rates: treatment=24.0%, control=18.0% (Manski normalized width=21.0%).",
+              "Nonparametric ITT effect range: [-0.170, +0.250] vs observed +0.050 (sign reversal=True).",
+              "Manski worst-case lower bound crosses <= 0: apparent efficacy is indistinguishable from zero/harm without untestable MAR assumptions.",
+              "Population 2x2 Rosenbaum threshold Gamma*=1.22 (vulnerability 1/Gamma*=0.82).",
+              "Fragile non-randomized/post-randomization subgroup: modest hidden bias Gamma < 2.0 eliminates apparent benefit."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.5375,
+            "light": "ORANGE",
+            "headline": "Elevated safety monitoring signal requiring close dose-limiting toxicity review.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.35.",
+              "openFDA FAERS live counts: 7,258 reports (serious=83.4%, fatal=18.1%, severe-organ/fatal PRR=2.27)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.8,
+            "light": "RED",
+            "headline": "High molecular/target liability: unvalidated target paired with chemical toxicity alerts or boxed warnings.",
+            "evidence": [
+              "No causal human genetic validation for primary target mechanism (historically elevated Phase II/III efficacy attrition).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (83 chars).",
+              "RDKit physicochemical profile: MW=504.5, cLogP=0.16, TPSA=198.7 A^2, QED=0.31, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1.",
+              "Lipinski Rule-of-5 violations: 2."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.84,
+          "noisy_or_conjunctive": 0.99658,
+          "boole_upper_bound": 1.0,
+          "hybrid_score": 0.91829,
+          "l1_linear_baseline": 0.7366,
+          "l2_quadratic_baseline": 0.745941,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.2381,
+          "ct_live_d_c": 0.0786,
+          "ct_live_sae_t": 0.0317,
+          "ct_live_sae_c": 0.0036,
+          "faers_total": 45062,
+          "faers_fatal": 7605,
+          "smiles": "NC(=O)c1ccc2c(c1O)[C@]13CCN(CC4CC4)[C@H](C2)[C@]1(O)CCC(=O)C3.O=C(O)C[C@H](O)C(=O)O",
+          "chembl_id": "CHEMBL2105749",
+          "rdkit": {
+            "mw": 504.536,
+            "clogp": 0.16,
+            "tpsa": 198.7,
+            "qed": 0.3101,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 2
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "VRTX",
+          "company": "Vertex Pharmaceuticals",
+          "nct_id": "NCT03525444",
+          "drug_name": "Elexacaftor / Tezacaftor / Ivacaftor",
+          "modality": "small_molecule",
+          "indication": "Cystic Fibrosis (F508del)",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2019,
+          "event_return_pct": 10.4,
+          "enrollment": 405,
+          "has_results": true
+        },
+        "crash_risk_score": 34,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (34/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.25,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 12 secondary (effective multiplicity M_eff=3, Sidak null FWER=14.3%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.009,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=2.0%, control=2.0% (Manski normalized width=2.0%).",
+              "Nonparametric ITT effect range: [+0.607, +0.647] vs observed +0.640 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.1625,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.05.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.25,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (82 chars).",
+              "RDKit physicochemical profile: MW=597.7, cLogP=4.02, TPSA=124.2 A^2, QED=0.41, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.25,
+          "noisy_or_conjunctive": 0.427326,
+          "boole_upper_bound": 0.5015,
+          "hybrid_score": 0.338663,
+          "l1_linear_baseline": 0.125375,
+          "l2_quadratic_baseline": 0.154424,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.015,
+          "ct_live_d_c": 0.0,
+          "ct_live_sae_t": 0.1386,
+          "ct_live_sae_c": 0.209,
+          "faers_total": 3946,
+          "faers_fatal": 232,
+          "smiles": "Cc1nn(C)cc1S(=O)(=O)NC(=O)c1ccc(-n2ccc(OCC(C)(C)C(F)(F)F)n2)nc1N1C[C@@H](C)CC1(C)C",
+          "chembl_id": "CHEMBL4298128",
+          "rdkit": {
+            "mw": 597.664,
+            "clogp": 4.02,
+            "tpsa": 124.2,
+            "qed": 0.4131,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 1
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "REGN",
+          "company": "Regeneron Pharmaceuticals",
+          "nct_id": "NCT02277743",
+          "drug_name": "Dupilumab",
+          "modality": "biologic",
+          "indication": "Atopic Dermatitis",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2016,
+          "event_return_pct": 11.7,
+          "enrollment": 671,
+          "has_results": true
+        },
+        "crash_risk_score": 23,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (23/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r3",
+          "name": "Safety & openFDA Toxicity",
+          "risk": 0.15,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 20 secondary (effective multiplicity M_eff=5, Sidak null FWER=22.6%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0718,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=7.0%, control=14.0% (Manski normalized width=10.5%).",
+              "Nonparametric ITT effect range: [+0.303, +0.513] vs observed +0.460 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.15,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.04.",
+              "openFDA FAERS: 1 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.15,
+          "noisy_or_conjunctive": 0.31044,
+          "boole_upper_bound": 0.3518,
+          "hybrid_score": 0.23022,
+          "l1_linear_baseline": 0.08795,
+          "l2_quadratic_baseline": 0.095597,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.1166,
+          "ct_live_d_c": 0.1786,
+          "ct_live_sae_t": 0.0306,
+          "ct_live_sae_c": 0.0541,
+          "faers_total": 14017,
+          "faers_fatal": 335,
+          "smiles": null,
+          "chembl_id": "CHEMBL2108675",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "ALNY",
+          "company": "Alnylam Pharmaceuticals",
+          "nct_id": "NCT01960348",
+          "drug_name": "Patisiran",
+          "modality": "rnai_mrna",
+          "indication": "Hereditary ATTR Amyloidosis",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2017,
+          "event_return_pct": 51.6,
+          "enrollment": 225,
+          "has_results": true
+        },
+        "crash_risk_score": 29,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (29/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r3",
+          "name": "Safety & openFDA Toxicity",
+          "risk": 0.2,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 6 secondary (effective multiplicity M_eff=2, Sidak null FWER=9.8%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.1178,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=7.0%, control=22.0% (Manski normalized width=14.5%).",
+              "Nonparametric ITT effect range: [+0.281, +0.571] vs observed +0.500 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.2,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.08.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'rnai_mrna': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.2,
+          "noisy_or_conjunctive": 0.383166,
+          "boole_upper_bound": 0.4478,
+          "hybrid_score": 0.291583,
+          "l1_linear_baseline": 0.11195,
+          "l2_quadratic_baseline": 0.125277,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.0676,
+          "ct_live_d_c": 0.2857,
+          "ct_live_sae_t": 0.3649,
+          "ct_live_sae_c": 0.4026,
+          "faers_total": 86,
+          "faers_fatal": 11,
+          "smiles": null,
+          "chembl_id": "CHEMBL3989987",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "MDGL",
+          "company": "Madrigal Pharmaceuticals",
+          "nct_id": "NCT03900429",
+          "drug_name": "Resmetirom",
+          "modality": "small_molecule",
+          "indication": "MASH / NASH Liver Fibrosis",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2022,
+          "event_return_pct": 268.1,
+          "enrollment": 1759,
+          "has_results": false
+        },
+        "crash_risk_score": 35,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (35/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.25,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 2 primary, 1 secondary (effective multiplicity M_eff=2, Sidak null FWER=9.8%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.045,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=10.0%, control=10.0% (Manski normalized width=10.0%).",
+              "Nonparametric ITT effect range: [+0.206, +0.406] vs observed +0.340 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.175,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.06.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.25,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (60 chars).",
+              "RDKit physicochemical profile: MW=435.2, cLogP=2.10, TPSA=146.5 A^2, QED=0.64, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.25,
+          "noisy_or_conjunctive": 0.456366,
+          "boole_upper_bound": 0.55,
+          "hybrid_score": 0.353183,
+          "l1_linear_baseline": 0.1375,
+          "l2_quadratic_baseline": 0.159335,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": null,
+          "ct_live_d_c": null,
+          "ct_live_sae_t": null,
+          "ct_live_sae_c": null,
+          "faers_total": 269,
+          "faers_fatal": 50,
+          "smiles": "CC(C)c1cc(Oc2c(Cl)cc(-n3nc(C#N)c(=O)[nH]c3=O)cc2Cl)n[nH]c1=O",
+          "chembl_id": "CHEMBL3261331",
+          "rdkit": {
+            "mw": 435.227,
+            "clogp": 2.1,
+            "tpsa": 146.5,
+            "qed": 0.638,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "KRTX",
+          "company": "Karuna Therapeutics",
+          "nct_id": "NCT04659161",
+          "drug_name": "Xanomeline / Trospium",
+          "modality": "small_molecule",
+          "indication": "Schizophrenia",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2022,
+          "event_return_pct": 59.4,
+          "enrollment": 252,
+          "has_results": true
+        },
+        "crash_risk_score": 37,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (37/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.25,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 5 secondary (effective multiplicity M_eff=2, Sidak null FWER=9.8%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0822,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=18.0%, control=17.0% (Manski normalized width=17.5%).",
+              "Nonparametric ITT effect range: [+0.089, +0.439] vs observed +0.320 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.1875,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.07.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.25,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (47 chars).",
+              "RDKit physicochemical profile: MW=431.5, cLogP=1.09, TPSA=153.3 A^2, QED=0.40, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.25,
+          "noisy_or_conjunctive": 0.485458,
+          "boole_upper_bound": 0.5997,
+          "hybrid_score": 0.367729,
+          "l1_linear_baseline": 0.149925,
+          "l2_quadratic_baseline": 0.166443,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.254,
+          "ct_live_d_c": 0.2063,
+          "ct_live_sae_t": 0.0159,
+          "ct_live_sae_c": 0.016,
+          "faers_total": 114,
+          "faers_fatal": 0,
+          "smiles": "CCCCCCOc1nsnc1C1=CCCN(C)C1.O=C(O)C(O)C(O)C(=O)O",
+          "chembl_id": "CHEMBL2336050",
+          "rdkit": {
+            "mw": 431.511,
+            "clogp": 1.09,
+            "tpsa": 153.3,
+            "qed": 0.3959,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "NBIX",
+          "company": "Neurocrine Biosciences",
+          "nct_id": "NCT02274558",
+          "drug_name": "Valbenazine",
+          "modality": "small_molecule",
+          "indication": "Tardive Dyskinesia",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2015,
+          "event_return_pct": 14.2,
+          "enrollment": 234,
+          "has_results": true
+        },
+        "crash_risk_score": 51,
+        "overall_light": "ORANGE",
+        "action_summary": "ELEVATED CAUTION (51/100): Primary watch item is Molecular & Target Risk (43%). Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.43,
+          "light": "ORANGE"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 2 secondary (effective multiplicity M_eff=1, Sidak null FWER=5.0%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0565,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=12.0%, control=10.0% (Manski normalized width=11.0%).",
+              "Nonparametric ITT effect range: [+0.229, +0.449] vs observed +0.380 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.175,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.06.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.43,
+            "light": "ORANGE",
+            "headline": "Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (69 chars).",
+              "RDKit physicochemical profile: MW=418.6, cLogP=3.56, TPSA=74.0 A^2, QED=0.68, Pfizer 3/75 toxicity zone=YES.",
+              "Pfizer 3/75 alert (cLogP > 3 & TPSA < 75 A^2): elevated in vivo toxicity risk (Hughes et al. 2008).",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.43,
+          "noisy_or_conjunctive": 0.591814,
+          "boole_upper_bound": 0.7415,
+          "hybrid_score": 0.510907,
+          "l1_linear_baseline": 0.185375,
+          "l2_quadratic_baseline": 0.237233,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.1711,
+          "ct_live_d_c": 0.0897,
+          "ct_live_sae_t": 0.0759,
+          "ct_live_sae_c": 0.0395,
+          "faers_total": 422,
+          "faers_fatal": 57,
+          "smiles": "COc1cc2c(cc1OC)[C@H]1C[C@@H](OC(=O)[C@@H](N)C(C)C)[C@H](CC(C)C)CN1CC2",
+          "chembl_id": "CHEMBL2364639",
+          "rdkit": {
+            "mw": 418.578,
+            "clogp": 3.56,
+            "tpsa": 74.0,
+            "qed": 0.6827,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "KRYS",
+          "company": "Krystal Biotech",
+          "nct_id": "NCT04491604",
+          "drug_name": "Beremagene geperpavec",
+          "modality": "gene_therapy",
+          "indication": "Dystrophic Epidermolysis Bullosa",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2021,
+          "event_return_pct": 118.4,
+          "enrollment": 31,
+          "has_results": true
+        },
+        "crash_risk_score": 21,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (21/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r3",
+          "name": "Safety & openFDA Toxicity",
+          "risk": 0.15,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 2 secondary (effective multiplicity M_eff=1, Sidak null FWER=5.0%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0135,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=3.0%, control=3.0% (Manski normalized width=3.0%).",
+              "Nonparametric ITT effect range: [+0.465, +0.525] vs observed +0.510 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.15,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.04.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'gene_therapy': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.15,
+          "noisy_or_conjunctive": 0.267129,
+          "boole_upper_bound": 0.2935,
+          "hybrid_score": 0.208565,
+          "l1_linear_baseline": 0.073375,
+          "l2_quadratic_baseline": 0.088857,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": null,
+          "ct_live_d_c": null,
+          "ct_live_sae_t": null,
+          "ct_live_sae_c": null,
+          "faers_total": 0,
+          "faers_fatal": 0,
+          "smiles": null,
+          "chembl_id": "CHEMBL4594328",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "ARGX",
+          "company": "argenx",
+          "nct_id": "NCT03669588",
+          "drug_name": "Efgartigimod",
+          "modality": "biologic",
+          "indication": "Generalized Myasthenia Gravis",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2020,
+          "event_return_pct": 31.2,
+          "enrollment": 167,
+          "has_results": true
+        },
+        "crash_risk_score": 23,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (23/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r3",
+          "name": "Safety & openFDA Toxicity",
+          "risk": 0.1625,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 5 secondary (effective multiplicity M_eff=2, Sidak null FWER=9.8%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.027,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=6.0%, control=6.0% (Manski normalized width=6.0%).",
+              "Nonparametric ITT effect range: [+0.297, +0.417] vs observed +0.380 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.1625,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.05.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.1625,
+          "noisy_or_conjunctive": 0.287788,
+          "boole_upper_bound": 0.3195,
+          "hybrid_score": 0.225144,
+          "l1_linear_baseline": 0.079875,
+          "l2_quadratic_baseline": 0.094915,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.0476,
+          "ct_live_d_c": 0.0843,
+          "ct_live_sae_t": 0.0476,
+          "ct_live_sae_c": 0.0843,
+          "faers_total": 797,
+          "faers_fatal": 72,
+          "smiles": null,
+          "chembl_id": "CHEMBL4297551",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "MRNA",
+          "company": "Moderna",
+          "nct_id": "NCT04470427",
+          "drug_name": "Elasomeran (mRNA-1273)",
+          "modality": "rnai_mrna",
+          "indication": "COVID-19 Prevention",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2020,
+          "event_return_pct": 9.6,
+          "enrollment": 30415,
+          "has_results": true
+        },
+        "crash_risk_score": 24,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (24/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r1",
+          "name": "Endpoint & Subgroup p-Hacking",
+          "risk": 0.16,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.16,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 5 primary, 15 secondary (effective multiplicity M_eff=8, Sidak null FWER=33.7%).",
+              "Elevated co-primary endpoint multiplicity (>=3 primary outcomes)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0193,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=3.0%, control=4.0% (Manski normalized width=3.5%).",
+              "Nonparametric ITT effect range: [+0.824, +0.894] vs observed +0.890 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.1375,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.03.",
+              "openFDA FAERS: 2 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'rnai_mrna': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.16,
+          "noisy_or_conjunctive": 0.325009,
+          "boole_upper_bound": 0.3668,
+          "hybrid_score": 0.242504,
+          "l1_linear_baseline": 0.0917,
+          "l2_quadratic_baseline": 0.108833,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.036,
+          "ct_live_d_c": 0.0546,
+          "ct_live_sae_t": 0.0385,
+          "ct_live_sae_c": 0.006,
+          "faers_total": 792,
+          "faers_fatal": 32,
+          "smiles": null,
+          "chembl_id": "CHEMBL4650491",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "BPMC",
+          "company": "Blueprint Medicines",
+          "nct_id": "NCT03731260",
+          "drug_name": "Avapritinib",
+          "modality": "small_molecule",
+          "indication": "Indolent Systemic Mastocytosis",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2022,
+          "event_return_pct": 19.8,
+          "enrollment": 251,
+          "has_results": false
+        },
+        "crash_risk_score": 38,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (38/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.25,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.16,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 3 primary, 16 secondary (effective multiplicity M_eff=6, Sidak null FWER=26.5%).",
+              "Elevated co-primary endpoint multiplicity (>=3 primary outcomes)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0282,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=6.0%, control=5.0% (Manski normalized width=5.5%).",
+              "Nonparametric ITT effect range: [+0.304, +0.414] vs observed +0.380 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.2,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.08.",
+              "openFDA FAERS live counts: 19 reports (serious=36.8%, fatal=5.3%, severe-organ/fatal PRR=0.94)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.25,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (68 chars).",
+              "RDKit physicochemical profile: MW=498.6, cLogP=2.61, TPSA=106.3 A^2, QED=0.39, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.25,
+          "noisy_or_conjunctive": 0.510213,
+          "boole_upper_bound": 0.6382,
+          "hybrid_score": 0.380106,
+          "l1_linear_baseline": 0.15955,
+          "l2_quadratic_baseline": 0.17951,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": null,
+          "ct_live_d_c": null,
+          "ct_live_sae_t": null,
+          "ct_live_sae_c": null,
+          "faers_total": 628,
+          "faers_fatal": 72,
+          "smiles": "Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1",
+          "chembl_id": "CHEMBL4204794",
+          "rdkit": {
+            "mw": 498.57,
+            "clogp": 2.61,
+            "tpsa": 106.3,
+            "qed": 0.3942,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 0
+          }
+        }
+      },
+      {
+        "trial": {
+          "ticker": "BMRN",
+          "company": "BioMarin Pharmaceutical",
+          "nct_id": "NCT03197766",
+          "drug_name": "Vosoritide",
+          "modality": "biologic",
+          "indication": "Achondroplasia",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2019,
+          "event_return_pct": 7.4,
+          "enrollment": 121,
+          "has_results": true
+        },
+        "crash_risk_score": 21,
+        "overall_light": "GREEN",
+        "action_summary": "LOW STRUCTURAL RISK (21/100): All four clinical pillars remain green without single-pillar veto flags.",
+        "dominant_pillar": {
+          "key": "r3",
+          "name": "Safety & openFDA Toxicity",
+          "risk": 0.15,
+          "light": "GREEN"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 3 secondary (effective multiplicity M_eff=1, Sidak null FWER=5.0%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0135,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=3.0%, control=3.0% (Manski normalized width=3.0%).",
+              "Nonparametric ITT effect range: [+0.426, +0.486] vs observed +0.470 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.15,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.04.",
+              "openFDA FAERS: 0 public post-marketing reports (expected for pre-approval investigational agent; evaluated via trial/class safety)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.05,
+            "light": "GREEN",
+            "headline": "Strong human genetic target support and clean modality/physicochemical profile.",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Modality 'biologic': routed to biologic/genetic target-liability rules (small-molecule Lipinski/PAINS filters not applicable)."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.15,
+          "noisy_or_conjunctive": 0.267129,
+          "boole_upper_bound": 0.2935,
+          "hybrid_score": 0.208565,
+          "l1_linear_baseline": 0.073375,
+          "l2_quadratic_baseline": 0.088857,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.0333,
+          "ct_live_d_c": 0.0,
+          "ct_live_sae_t": 0.05,
+          "ct_live_sae_c": 0.0656,
+          "faers_total": 1,
+          "faers_fatal": 0,
+          "smiles": null,
+          "chembl_id": "CHEMBL3707276",
+          "rdkit": {}
+        }
+      },
+      {
+        "trial": {
+          "ticker": "EXEL",
+          "company": "Exelixis",
+          "nct_id": "NCT01865747",
+          "drug_name": "Cabozantinib",
+          "modality": "small_molecule",
+          "indication": "Renal Cell Carcinoma",
+          "outcome_label": "SUCCESS",
+          "readout_year": 2015,
+          "event_return_pct": 52.1,
+          "enrollment": 658,
+          "has_results": true
+        },
+        "crash_risk_score": 53,
+        "overall_light": "ORANGE",
+        "action_summary": "ELEVATED CAUTION (53/100): Primary watch item is Molecular & Target Risk (43%). Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+        "dominant_pillar": {
+          "key": "r4",
+          "name": "Molecular & Target Risk",
+          "risk": 0.43,
+          "light": "ORANGE"
+        },
+        "pillars": {
+          "r1": {
+            "key": "r1",
+            "name": "Endpoint & Subgroup p-Hacking",
+            "risk": 0.08,
+            "light": "GREEN",
+            "headline": "Clean pre-specified primary endpoint structure with low multiplicity drift.",
+            "evidence": [
+              "Registered outcomes: 1 primary, 2 secondary (effective multiplicity M_eff=1, Sidak null FWER=5.0%)."
+            ]
+          },
+          "r2": {
+            "key": "r2",
+            "name": "Attrition & Hidden-Bias Collapse",
+            "risk": 0.0463,
+            "light": "GREEN",
+            "headline": "Robust retention: positive treatment signal survives worst-case Manski attrition bounds.",
+            "evidence": [
+              "Arm dropout rates: treatment=9.0%, control=10.0% (Manski normalized width=9.5%).",
+              "Nonparametric ITT effect range: [+0.177, +0.367] vs observed +0.300 (sign reversal=False)."
+            ]
+          },
+          "r3": {
+            "key": "r3",
+            "name": "Safety & openFDA Toxicity",
+            "risk": 0.275,
+            "light": "GREEN",
+            "headline": "Manageable safety profile without disproportionate severe-event alarm.",
+            "evidence": [
+              "Pre-readout / mechanistic-class severe toxicity imbalance index: 0.14.",
+              "openFDA FAERS live counts: 330 reports (serious=60.9%, fatal=22.4%, severe-organ/fatal PRR=2.81)."
+            ]
+          },
+          "r4": {
+            "key": "r4",
+            "name": "Molecular & Target Risk",
+            "risk": 0.43,
+            "light": "ORANGE",
+            "headline": "Moderate target or chemical-property risk (lacks genetic validation or carries structural alerts).",
+            "evidence": [
+              "Target has causal human genetic validation (Mendelian/GWAS precedent; ~2.6x historical approval odds, Minikel et al. Nature 2024).",
+              "Small-molecule SMILES verified via PubChem/ChEMBL (61 chars).",
+              "RDKit physicochemical profile: MW=501.5, cLogP=5.54, TPSA=98.8 A^2, QED=0.31, Pfizer 3/75 toxicity zone=NO.",
+              "RDKit PAINS structural alert(s): 1 (moderately weighted assay-interference risk).",
+              "RDKit Brenk unwanted-substructure alert(s): 1.",
+              "Lipinski Rule-of-5 violations: 2."
+            ]
+          }
+        },
+        "formal_bounds": {
+          "minimax_sips_inf": 0.43,
+          "noisy_or_conjunctive": 0.637413,
+          "boole_upper_bound": 0.8313,
+          "hybrid_score": 0.533706,
+          "l1_linear_baseline": 0.207825,
+          "l2_quadratic_baseline": 0.259359,
+          "l1_violates_frechet_lower_bound": true,
+          "l2_violates_frechet_lower_bound": true
+        },
+        "disclaimer": "Research and statistical risk-auditing tool only. Not investment advice, medical advice, or clinical diagnosis.",
+        "live_extract": {
+          "ct_live_d_t": 0.6,
+          "ct_live_d_c": 0.7774,
+          "ct_live_sae_t": 0.3958,
+          "ct_live_sae_c": 0.4317,
+          "faers_total": 3503,
+          "faers_fatal": 695,
+          "smiles": "COc1cc2nccc(Oc3ccc(NC(=O)C4(C(=O)Nc5ccc(F)cc5)CC4)cc3)c2cc1OC",
+          "chembl_id": "CHEMBL2105717",
+          "rdkit": {
+            "mw": 501.514,
+            "clogp": 5.54,
+            "tpsa": 98.8,
+            "qed": 0.3077,
+            "sa_score": null,
+            "pains_count": 1,
+            "brenk_count": 1,
+            "lipinski_violations": 2
+          }
+        }
+      }
+    ]
+  }
+}

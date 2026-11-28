@@ -1,0 +1,60 @@
+{
+  "wave": 3,
+  "slug": "vague_3_openfda_rdkit_live_radar_opensource",
+  "account": "@Jeff2k3y",
+  "title": "Fusing ClinicalTrials.gov, openFDA FAERS, RDKit, and Human Genetics Into an Open Biotech Auditor",
+  "cover": "01_couverture_5x2.png",
+  "figures": [
+    "fig5_multimodal_4pillar_nasdaq_heatmap.png",
+    "fig6_rdkit_pfizer375_and_faers_prr.png"
+  ],
+  "post_count": 9,
+  "post1_has_link": false,
+  "posts": [
+    {
+      "post": 1,
+      "x_weighted_chars": 257,
+      "has_link": false
+    },
+    {
+      "post": 2,
+      "x_weighted_chars": 232,
+      "has_link": false
+    },
+    {
+      "post": 3,
+      "x_weighted_chars": 208,
+      "has_link": false
+    },
+    {
+      "post": 4,
+      "x_weighted_chars": 195,
+      "has_link": false
+    },
+    {
+      "post": 5,
+      "x_weighted_chars": 206,
+      "has_link": false
+    },
+    {
+      "post": 6,
+      "x_weighted_chars": 228,
+      "has_link": false
+    },
+    {
+      "post": 7,
+      "x_weighted_chars": 216,
+      "has_link": false
+    },
+    {
+      "post": 8,
+      "x_weighted_chars": 195,
+      "has_link": false
+    },
+    {
+      "post": 9,
+      "x_weighted_chars": 157,
+      "has_link": true
+    }
+  ]
+}

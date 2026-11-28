@@ -1,0 +1,60 @@
+{
+  "wave": 2,
+  "slug": "vague_2_manski_attrition_phacking_mirage",
+  "account": "@Jeff2k3y",
+  "title": "The Phase II Efficacy Mirage: How Dropout and Subgroup Dredging Trigger -80% Phase III Crashes",
+  "cover": "01_couverture_5x2.png",
+  "figures": [
+    "fig2_manski_rosenbaum_phase_diagram.png",
+    "fig3_endpoint_switching_fwer_control.png"
+  ],
+  "post_count": 9,
+  "post1_has_link": false,
+  "posts": [
+    {
+      "post": 1,
+      "x_weighted_chars": 260,
+      "has_link": false
+    },
+    {
+      "post": 2,
+      "x_weighted_chars": 274,
+      "has_link": false
+    },
+    {
+      "post": 3,
+      "x_weighted_chars": 250,
+      "has_link": false
+    },
+    {
+      "post": 4,
+      "x_weighted_chars": 241,
+      "has_link": false
+    },
+    {
+      "post": 5,
+      "x_weighted_chars": 263,
+      "has_link": false
+    },
+    {
+      "post": 6,
+      "x_weighted_chars": 219,
+      "has_link": false
+    },
+    {
+      "post": 7,
+      "x_weighted_chars": 249,
+      "has_link": false
+    },
+    {
+      "post": 8,
+      "x_weighted_chars": 231,
+      "has_link": false
+    },
+    {
+      "post": 9,
+      "x_weighted_chars": 212,
+      "has_link": true
+    }
+  ]
+}

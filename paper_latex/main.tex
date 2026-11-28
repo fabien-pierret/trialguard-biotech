@@ -1,0 +1,282 @@
+% !TEX program = xelatex
+% ============================================================================
+% TrialGuard (Projet D — CERN Zenodo DOI #8 + HAL Google Scholar)
+% Dual-engine compatible: compiles cleanly with BOTH tectonic (XeTeX) and
+% pdflatex (arXiv / HAL submission pipeline).
+% ============================================================================
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+\fi
+
+\usepackage[english]{babel}
+\usepackage[margin=1.60cm,top=1.60cm,bottom=1.70cm,columnsep=0.58cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{flafter}
+\usepackage[
+  colorlinks=true,
+  linkcolor=tgnavy,
+  citecolor=tgnavy,
+  urlcolor=tgnavy,
+  pdftitle={TrialGuard: Formally Verified Minimax SIPS-infinity Auditing, Manski-Rosenbaum Attrition Bounds, and Multimodal Pharmacovigilance for Phase II/III Clinical Trial Crash Detection},
+  pdfauthor={Fabien Pierret}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+\definecolor{tgnavy}{HTML}{163560}
+\definecolor{tgteal}{HTML}{0E8A78}
+\definecolor{tgred}{HTML}{C93B2B}
+
+\captionsetup{font=small,labelfont={bf,color=tgnavy},labelsep=period}
+\emergencystretch=2.2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pprob}{\mathbb{P}}
+\newcommand{\TG}{\textsc{TrialGuard}}
+\newcommand{\SIPS}{\mathrm{SIPS}_\infty}
+\newcommand{\FWER}{\mathrm{FWER}}
+\newcommand{\PRR}{\mathrm{PRR}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{tgnavy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{tgnavy}}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{3pt plus 1pt}
+
+\title{\vspace{-1.20cm}\textbf{\Large\color{tgnavy} \TG{}: Formally Verified Minimax $\SIPS$ Auditing, Manski--Rosenbaum Attrition Bounds, and Multimodal Pharmacovigilance for Phase II/III Clinical Trial Crash Detection}}
+
+\author{%
+  \textbf{Fabien Pierret}\\[0.22em]
+  {\small Independent Researcher}\\[0.12em]
+  {\small \href{https://orcid.org/0009-0001-1223-2170}{ORCID: 0009-0001-1223-2170} \;\textbar\; \href{https://biotech.wallstreetdebug.com}{biotech.wallstreetdebug.com} \;\textbar\; \href{https://github.com/fabien-pierret/trialguard-biotech}{github.com/fabien-pierret/trialguard-biotech}}%
+}
+\date{\small Preprint (camera-ready manuscript, Zenodo DOI \#8 / HAL) --- November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Phase II/III clinical trial failures remain the dominant source of capital destruction in biopharmaceutical development, routinely triggering $-50\%$ to $-85\%$ single-session drawdowns in public biotech equities. Although recent machine-learning and LLM architectures (\textsc{HINT}, \textsc{SPOT}, \textsc{TrialBench}, \textsc{MEXA-CTP}, \textsc{MMCTOP}, \textsc{DeepImagine}, and \textsc{SAE-Audit}) advance multimodal clinical trial outcome prediction, they operate as unconstrained black-box neural scorers without structural single-pillar veto guarantees, nonparametric attrition bounds, or sequential family-wise error rate ($\FWER$) auditing. We introduce \TG{}, an open-source, formally verified four-pillar clinical trial auditing framework unifying (1)~ClinicalTrials.gov API~v2 endpoint-switching and subgroup-multiplicity auditing, (2)~sharp nonparametric Manski attrition bounds and population $2\times 2$ Rosenbaum hidden-bias sensitivity, (3)~openFDA FAERS pharmacovigilance disproportionality ($\PRR$) with Haldane--Anscombe smoothing, and (4)~RDKit/ChEMBL physicochemical toxicity alerts, human genetic target validation, and optional research-only AlphaGenome Variant Impact (\textsc{AVI}) annotations. All deterministic algebraic cores---58 public theorems and 8 concrete non-vacuity witnesses---are machine-checked in standalone Lean~4.36.0 (`0 sorry`, `-DwarningAsError=true`, kernel-native `Lean.collectAxioms` audit, standard axioms only), proving that every weighted finite-integer-$p$ $L_p$ marginal-risk scorecard strictly violates Fr\'echet's probability lower bound on single-pillar clinical fatalities, whereas the Chebyshev minimax veto ($\SIPS$) and Conjunctive Noisy-OR hybrid score $H_\lambda(r) \in [S_\infty(r), R_{\mathrm{OR}}(r)]$ guarantee zero single-pillar dilution. On a strictly causal, date-bounded retrospective benchmark of 24 real Nasdaq-listed Phase~II/III biotech trials (12 historical crashes vs.\ 12 FDA approvals harvested live via ClinicalTrials.gov, openFDA, PubChem, ChEMBL, and RDKit), \TG{} flags 12/12 crashes ($100.0\%$ recall, mean avoided drawdown $-55.02\%$) at $0.0\%$ false alarm (Brier $0.0501$--$0.0634$), whereas equal-weight $L_1$ and $L_2$ scorecards violate Fr\'echet's bound on 24/24 trials and miss up to 4/12 real crashes (including $-83.0\%$ \texttt{FGEN} and $-82.2\%$ \texttt{AMLX}).
+\end{abstract}
+
+\section{Introduction}
+Late-stage clinical development is an unforgiving conjunctive survival gate. Empirical studies across tens of thousands of industry-sponsored protocols confirm that fewer than $14\%$ of Phase~I programs reach regulatory approval and that Phase~II/III attrition remains stubbornly high \cite{wong2019estimation}, while registry audits reveal pervasive primary outcome switching and post-hoc subgroup rescue \cite{goldacre2019compare}. A Phase~III trial collapses if \emph{any one} of four distinct clinical mechanisms fails: (i)~a spurious Phase~II signal manufactured via endpoint switching or subgroup dredging; (ii)~differential patient attrition or hidden selection bias wide enough to erase the apparent Intent-to-Treat (ITT) benefit; (iii)~dose-limiting organ toxicity or serious adverse events (SAEs) triggering a clinical hold or FDA Complete Response Letter (CRL); or (iv)~unviable medicinal chemistry or an unvalidated biological target \cite{hughes2008pfizer375,baell2010pains,minikel2024genetic}.
+
+Recent multimodal prediction systems---including \textsc{HINT} \cite{fu2022hint}, \textsc{SPOT} \cite{wang2023spot}, \textsc{TrialBench} \cite{chen2024trialbench}, \textsc{MEXA-CTP} \cite{zhang2025mexactp}, \textsc{MMCTOP} \cite{aparicio2025mmctop}, \textsc{CT Open} \cite{wang2026ctopen}, \textsc{DeepImagine} \cite{zheng2026deepimagine}, LLM spin detectors \cite{ajdovec2026spin}, population-shift Bayesian probability-of-success models \cite{he2026posshift}, and inference-time LLM auditing via sparse autoencoders (\textsc{SAE-Audit}, Nov.~2026) \cite{shen2026saeaudit}---advance neural representation learning over protocols and chemical graphs. Yet these systems operate in unconstrained latent embedding spaces: they offer neither a formal Fr\'echet--minimax veto guarantee against single-pillar clinical fatalities, nor nonparametric Manski--Rosenbaum missing-data bounds, nor sequential $\FWER$ control over ClinicalTrials.gov protocol amendments, nor machine-checked Lean~4 proofs. Equally critically, many real-world investor scorecards aggregate calibrated marginal risk pillars $r = (r_1,\dots,r_K) \in [0,1]^K$ via weighted $L_1$/$L_2$ averages, which systematically dilute single-pillar fatal flaws below alert thresholds.
+
+\paragraph{Strict 3-Layer Epistemic Separation.}
+Following our prior formal-verification methodology \cite{pierret2026sips,pierret2026proofci}, we strictly separate three layers:
+\begin{enumerate}
+  \item \textbf{Layer 1 (Machine-Checked Lean~4.36.0 Core):} Exact ordered-field ($\Q \hookrightarrow \R$) and finite-probability-space proofs of Theorems~1--4 (`lean/TrialGuardCore.lean`, 58 public theorems, 0 `sorry`, audited by kernel-native `Lean.collectAxioms` under `-DwarningAsError=true`).
+  \item \textbf{Layer 2 (Analytical Biomedical Calibration):} Transparent, pre-specified mappings from live ClinicalTrials.gov API~v2, openFDA FAERS (with Haldane--Anscombe $+0.5$ smoothing), PubChem/ChEMBL + RDKit, and optional research-only AlphaGenome \textsc{AVI} annotations into $[0,1]^4$.
+  \item \textbf{Layer 3 (Empirical Retrospective Benchmark):} Reproducible Monte Carlo validation of Theorems~1--3 plus a live-harvested retrospective benchmark across 24 real Nasdaq-listed Phase~II/III biotech trials, explicitly comparing strictly causal pre-readout auditing (date-bounded FAERS) against unfiltered post-marketing data.
+\end{enumerate}
+
+\section{Formal Mathematical Core (Layer 1: Lean 4)}
+Let $r = (r_1,\dots,r_K) \in [0,1]^K$ denote marginal failure-risk scores across $K$ distinct clinical mechanisms ($K=4$ in \TG{}). Define the Chebyshev minimax ($\SIPS$) score $S_\infty(r) = \max_k r_k$, the Conjunctive Noisy-OR survival score $R_{\mathrm{OR}}(r) = 1 - \prod_k (1 - r_k)$ \cite{pearl1988probabilistic}, the Boole upper bound $B(r) = \min(1, \sum_k r_k)$, and for $\lambda \in [0,1]$ the hybrid investor score $H_\lambda(r) = \lambda S_\infty(r) + (1-\lambda) R_{\mathrm{OR}}(r)$. Table~\ref{tab:lean_map} records the exact 1-to-1 correspondence between our prose theorems and `lean/TrialGuardCore.lean`.
+
+\begin{table*}[t]
+\centering
+\caption{Exact 1-to-1 correspondence between paper theorems and machine-checked Lean~4.36.0 declarations (\texttt{lean/TrialGuardCore.lean}, 58 public theorems, 0 \texttt{sorry}, kernel-native \texttt{Lean.collectAxioms} audit).}
+\label{tab:lean_map}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Paper} & \textbf{Verified Lean 4 Declaration(s)} \\
+\midrule
+Thm 1A & \texttt{frechet\_boole\_abstract\_sandwich}, \texttt{frechet\_boole\_finite\_space\_sandwich} \\
+Thm 1B--C & \texttt{clinical\_gate\_iff\_minimax4}, \texttt{minimax4\_unique\_iff}, \texttt{clinical\_gate\_iff\_maxNat}, \texttt{maxNat\_unique\_iff} \\
+Thm 1D--F & \texttt{lp\_violates\_frechet\_single\_pillar4}, \texttt{lp\_uniform\_blindness4}, \texttt{lp\_violates\_frechet\_arbitrary\_K}, \texttt{lp\_blindness\_arbitrary\_K} \\
+Thm 1G--H & \texttt{noisyOrNat\_frechet\_boole\_sandwich}, \texttt{noisyOr4\_frechet\_boole\_sandwich}, \texttt{hybridScore4\_sandwich}, \texttt{hybridScore4\_fatality\_veto} \\
+Thm 2A--D & \texttt{manski\_bounds\_contain\_true\_itt}, \texttt{manski\_bounds\_sharp}, \texttt{manskiLB\_ab\_shift\_eq}, \texttt{manski\_exact\_width}, \texttt{manski\_sign\_reversal\_iff} \\
+Thm 2E--G & \texttt{rosenbaum\_denom\_pos}, \texttt{rosenbaum\_bounds}, \texttt{rosenbaum\_strict\_antitone}, \texttt{rosenbaum\_critical\_gamma\_gt\_one}, \texttt{rosenbaum\_sign\_reversal\_iff} \\
+Thm 3A--C & \texttt{fwerUncorr\_strict\_mono}, \texttt{fwerUncorr\_switch\_amplification}, \texttt{fwerUncorr\_lower\_bound} \\
+Thm 3D--F & \texttt{cumAlphaSpend\_closed\_form}, \texttt{cumAlphaSpend\_strict\_budget}, \texttt{bonferroni\_double\_sum\_fwer\_control} \\
+Thm 4A--C & \texttt{faersPRR\_ge\_iff}, \texttt{faersPRR\_strict\_mono\_a}, \texttt{faersPRR\_strict\_anti\_b} \\
+Prop 4D & \texttt{clip01\_in\_unit}, \texttt{clip01\_monotone}, \texttt{clipped\_additive\_pillar\_mono} \\
+Witness 4E & 8 concrete rational witnesses mechanically invoking conditional theorems \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{theorem}[Fr\'echet--Minimax \& $L_p$ Dilution]
+\label{thm:minimax}
+\begin{enumerate}
+  \item \textbf{(Finite-Space Fr\'echet--Boole Sandwich, 1A)} On any weighted finite probability space $(N,\mu)$ ($\mu \ge 0$, $\sum_{\omega < N} \mu(\omega) = 1$) and any $K = k+1$ correlated failure events $(F_0,\dots,F_k)$ with marginals $r_i = \Pprob(F_i)$ \cite{boole1854laws,frechet1935generalisation},
+  \begin{equation}
+    S_\infty(r) \;\le\; \Pprob\!\left(\bigcup_{i=0}^{k} F_i\right) \;\le\; \min\!\left(1, \sum_{i=0}^{k} r_i\right).
+  \end{equation}
+  \item \textbf{(Dimension-Free Minimax IFF, 1B--1C)} An aggregator $A : [0,1]^K \to [0,1]$ satisfies Single-Pillar Strict Exceedance Immunity ($(\exists i,\, r_i > \tau) \Rightarrow A(r) > \tau$) and Sub-Threshold Non-Escalation ($(\forall i,\, r_i \le \tau) \Rightarrow A(r) \le \tau$) across all $\tau \in [0,1]$ if and only if $A(r) = S_\infty(r)$.
+  \item \textbf{(Universal Marginal-$L_p$ Fr\'echet Violation, 1D--1F)} For every $K \ge 2$, integer exponent $p \ge 1$, strictly positive simplex weights $(w_i)_{i<K}$ ($\sum_{i<K} w_i = 1$), and single-pillar hazard $e_j(v)$ ($v > 0$), $\sum_{i<K} w_i (e_j(v))_i^p = w_j v^p < v^p = S_\infty(e_j(v))^p$. Hence every weighted marginal-$L_p$ scorecard strictly violates Fr\'echet's lower bound and silently misses a maximal single-pillar crash ($v=1$) for any threshold $\tau > 0$ with $w_j < \tau^p$ (e.g.\ $\tau > 0.25$ for $L_1$, $\tau > 0.50$ for $L_2$ at uniform $K=4$).
+  \item \textbf{(Conjunctive Noisy-OR \& Hybrid Score, 1G--1H)} For all $r \in [0,1]^K$ and $\lambda \in [0,1]$, $S_\infty(r) \le H_\lambda(r) \le R_{\mathrm{OR}}(r) \le B(r)$, with single-pillar fatality preservation ($r_j = 1 \Rightarrow R_{\mathrm{OR}}(r) = H_\lambda(r) = 1$) and clean-trial calibration ($r = 0 \Rightarrow R_{\mathrm{OR}}(0) = H_\lambda(0) = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Positive Inter-Pillar Dependence \& Neural Baselines]
+Clinical failure pillars are positively correlated in biology (lipophilic toxicity in Pillar~4 causes SAEs in Pillar~3 and treatment dropout in Pillar~2). Positive dependence places $\Pprob(\bigcup F_k)$ inside $[S_\infty(r), R_{\mathrm{OR}}(r)]$, directly motivating $H_{0.5}(r)$ scaled to $[0,100]$. We carefully distinguish marginal-risk $L_p$ scorecards (which Theorem~\ref{thm:minimax}(3) directly refutes) from latent-space neural/LLM models (\textsc{HINT}, \textsc{MMCTOP}, \textsc{SAE-Audit}), which operate in unbounded logit spaces and lack any formal Fr\'echet--minimax veto guarantee.
+\end{remark}
+
+\begin{theorem}[Manski Attrition \& Rosenbaum Sensitivity]
+\label{thm:manski}
+Assume initial randomization with bounded outcome $Y \in [a,b]$ ($a \le b$, $M = b - a \ge 0$), translated to $[0, M]$ via $\tilde{Y} = Y - a$ (higher-is-better) or $\tilde{Y} = b - Y$ (lower-is-better clinical scales such as ADAS-Cog). Given completer means $\mu_T, \mu_C \in [0, M]$ and arm attrition $d_T, d_C \in [0,1]$ \cite{manski1990nonparametric,horowitz2000nonparametric}:
+\begin{enumerate}
+  \item \textbf{(Sharp ITT Containment \& Shift Invariance, 2A--2C)} For all latent missing-patient means $y_T^{\mathrm{m}}, y_C^{\mathrm{m}} \in [0,M]$, the true ITT effect $\Delta_{\mathrm{ITT}}$ satisfies $\Delta_{\mathrm{LB}} \le \Delta_{\mathrm{ITT}} \le \Delta_{\mathrm{UB}}$, where
+  \begin{align}
+    \Delta_{\mathrm{LB}} &= (1 - d_T)\mu_T - (1 - d_C)\mu_C - d_C M, \\
+    \Delta_{\mathrm{UB}} &= (1 - d_T)\mu_T + d_T M - (1 - d_C)\mu_C.
+  \end{align}
+  Both bounds are attained in $[0,M]^2$ by $(0,M)$ and $(M,0)$, have exact width $(d_T+d_C)M$, contain $\mu_T - \mu_C$ weakly, and yield the exact sign-reversal criterion $\Delta_{\mathrm{LB}} \le 0 \iff (1 - d_T)\mu_T \le (1 - d_C)\mu_C + d_C M$.
+  \item \textbf{(Population $2\times 2$ Rosenbaum Collapse, 2E--2G)} For non-randomized comparisons (single-arm trials vs.\ external controls or post-randomization responder/adherence subgroups subject to collider bias) under Rosenbaum's hidden-bias odds bound $\Gamma \ge 1$ \cite{rosenbaum2002observational} and sharp null $Y(1) = Y(0)$, Bayes' rule yields $p_{\mathrm{RB}}(p,\Gamma) = \frac{p}{p + \Gamma(1-p)}$ with strictly positive denominator, $p_{\mathrm{RB}}(p,1) = p$, strict antitonicity in $\Gamma$, and for $0 < p_C < p_T < 1$, critical threshold $\Gamma^* = \frac{p_T(1-p_C)}{p_C(1-p_T)} > 1$ satisfying $p_{\mathrm{RB}}(p_T,\Gamma) \le p_C \iff \Gamma \ge \Gamma^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Baseline Subgroups vs.\ Hidden Allocation Bias]
+Baseline-covariate subgroup dredging inside an RCT preserves randomization within strata and creates multiplicity / winner's curse (audited in Pillar~1 / Theorem~\ref{thm:fwer} \cite{muller2025subgroup,leon2026subgroup}), whereas single-arm external controls and post-randomization adherence/responder subgroups introduce hidden selection bias $\Gamma > 1$ (audited via Theorem~\ref{thm:manski}(2)). Finite-sample partial-identification confidence intervals \cite{imbens2004confidence} and Mantel--Haenszel bounds belong to Layer~2.
+\end{remark}
+
+\begin{theorem}[Switching $\FWER$ \& $\alpha$-Spending]
+\label{thm:fwer}
+\begin{enumerate}
+  \item \textbf{(Uncorrected Multiplicity Explosion, 3A--3C)} Across $M \in \N$ independent null tests at nominal $\alpha \in [0,1]$, $\FWER_{\mathrm{uncorr}}(M,\alpha) = 1 - (1-\alpha)^M$ satisfies the switch-amplification identity
+  \begin{multline*}
+    1 - \FWER_{\mathrm{uncorr}}(M + \Delta m, \alpha) \\
+    = \bigl(1 - \FWER_{\mathrm{uncorr}}(M,\alpha)\bigr)(1-\alpha)^{\Delta m}
+  \end{multline*}
+  and the elementary Bernoulli-type lower bound $\frac{M\alpha}{1 + M\alpha} \le \FWER_{\mathrm{uncorr}}(M,\alpha)$.
+  \item \textbf{(2D Frozen-Protocol Geometric Alpha-Spending, 3D--3F)} Anchored to initial registration $\mathcal{P}_0$ with budget $\alpha_0 > 0$ and retention $\gamma \in (0,1)$, allocate $\alpha_t = \alpha_0(1-\gamma)\gamma^t$ across amendment rounds $t \in \{0,\dots,T-1\}$ split across $m_t \ge 1$ endpoints \cite{lan1983discrete,foster2008alpha}. Whenever per-endpoint null error rates obey $0 \le e_{t,j} \le \alpha_t / m_t$ ($j < m_t$), for all $T \ge 0$,
+  \begin{equation}
+    0 \;\le\; \sum_{t=0}^{T-1}\sum_{j=0}^{m_t - 1} e_{t,j} \;\le\; \alpha_0(1 - \gamma^T) \;<\; \alpha_0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[FAERS $\PRR$ \& Additive Monotonicity]
+\label{thm:prr}
+For any $2\times 2$ pharmacovigilance table $(a,b,c,d)$ (target event $a$, target other events $b$, background event $c$, background other $d$ \cite{evans2001prr}) with $a+b > 0, c > 0, d \ge 0$, $\PRR(a,b,c,d) = \frac{a/(a+b)}{c/(c+d)} \ge \theta \iff \theta c(a+b) \le a(c+d)$ for all $\theta \in \Q$, strictly increasing in $a$ ($b>0$) and strictly decreasing in $b$ ($a>0$). Furthermore, for any nonnegative weights $a_i \ge 0$ and monotone risk features $c_{1,i} \le c_{2,i}$, injecting $\mathrm{clip}_{[0,1]}(\sum_{i<M} a_i c_i)$ into any coordinate of $r$ preserves weak monotonicity across $S_\infty(r)$, $R_{\mathrm{OR}}(r)$, and $H_\lambda(r)$ (Proposition~4D).
+\end{theorem}
+
+\section{Layer 2: Live Biomedical Connectors \& Calibration}
+Our MIT Python package \texttt{trialguard} and Cloudflare edge service (\href{https://biotech.wallstreetdebug.com}{biotech.wallstreetdebug.com}) operationalize the four pillars from authoritative public sources:
+\begin{itemize}
+  \item \textbf{Pillar 1 ($r_1$, ClinicalTrials.gov API~v2):} Registered primary/secondary outcomes, \v{S}id\'ak multiplicity inflation $1 - (1-0.05)^{M_{\mathrm{eff}}}$, protocol switching, open-label/single-arm extrapolation, and post-hoc subgroup rescue.
+  \item \textbf{Pillar 2 ($r_2$, Manski--Rosenbaum Engine):} Arm dropout rates $(d_T, d_C)$ mapped via normalized Manski width $\frac{d_T+d_C}{2}$, normalized sign-reversal deficit $\max(0, -\Delta_{\mathrm{LB}}/M)$, and clipped Rosenbaum vulnerability $\min(1, 1/\Gamma^*)$ for non-randomized or post-randomization subgroup comparisons.
+  \item \textbf{Pillar 3 ($r_3$, openFDA FAERS + ClinicalTrials.gov SAE):} Haldane--Anscombe $+0.5$ smoothed $\PRR$ (handling sparse pre-approval cells cleanly under Theorem~\ref{thm:prr}) with Evans' $a \ge 3$ floor \cite{evans2001prr}, empirical-Bayes shrinkage spirit \cite{dumouchel1999bayesian}, and trial-level SAE imbalance.
+  \item \textbf{Pillar 4 ($r_4$, RDKit + ChEMBL + PubChem + Optional AlphaGenome \textsc{AVI}):} Small molecules are scored via RDKit descriptors (Pfizer 3/75 zone $\mathrm{cLogP}>3 \land \mathrm{TPSA}<75\,\text{\AA}^2$ \cite{hughes2008pfizer375}, moderately weighted PAINS/Brenk alerts acknowledging false-positive caveats \cite{baell2010pains,capuzzi2017pains}, Lipinski violations, QED) plus ChEMBL warnings. Biologics, RNAi/mRNA, and gene therapies bypass small-molecule Lipinski penalties and are scored via human genetic target validation \cite{minikel2024genetic}. When an \texttt{ALPHAGENOME\_API\_KEY} and causal target variant are supplied, high AlphaGenome \textsc{AVI} Phred scores ($\ge 20$, Top~$1\%$) act strictly as research-only molecular/functional annotations reinforcing target validation (zero clinical diagnosis or medical advice); absent keys remain strictly neutral.
+\end{itemize}
+
+\section{Empirical Verification \& Real Nasdaq Benchmark (Layer 3)}
+
+\subsection{Synthetic Stress Tests of Theorems 1--3}
+Figure~\ref{fig:exp1} evaluates $1{,}500$ single-pillar clinical hazards (one pillar $\in [0.75, 1.0]$, three clean $\in [0.02, 0.12]$) and $500$ clean trials at Red alert threshold $\tau = 0.60$. Linear $L_1$ and quadratic $L_2$ suffer $100.0\%$ single-pillar bypass ($L_3$: $80.9\%$) and violate Fr\'echet's lower bound on $100.0\%$ of hazards, whereas \TG{} $\SIPS$, Noisy-OR, and Hybrid $H_{0.5}$ achieve $0.0\%$ bypass, $0.0\%$ false alarm, and $0.0\%$ Fr\'echet violation. Figure~\ref{fig:exp2} maps the exact Manski attrition sign-reversal boundary and population $2\times 2$ Rosenbaum collapse across real cohort profiles (\texttt{SAVA} $\Gamma^*=1.62$, \texttt{ATHA} $\Gamma^*=1.27$ vs.\ \texttt{MDGL} $\Gamma^*=4.20$, \texttt{VRTX} $\Gamma^*=20.75$). In Figure~\ref{fig:exp3} (500 Monte Carlo null trials, $\alpha_0=0.05$), uncorrected endpoint switching explodes to $47.0\%$ FWER at $M=14$ (exact $51.2\%$, Lean lower bound $41.2\%$) and $62.4\%$ at $M=20$, while Frozen-Protocol Geometric Alpha-Spending ($\gamma=0.6$) holds empirical FWER at $3.2\%$ ($< 5.0\%$ strict ceiling).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../sim/figures/fig1_frechet_minimax_vs_lp_dilution.png}
+  \caption{\textbf{Experiment 1 (Theorem~\ref{thm:minimax}).} Analytical single-pillar blindness ceiling $K^{-1/p}$ (left) and empirical crash bypass across $1{,}500$ single-pillar clinical hazards (right). At Red gate $\tau=0.60$, $L_1$ and $L_2$ miss $100.0\%$ of single-pillar fatalities, while \TG{} $\SIPS$ and Hybrid $H_{0.5}$ achieve $0.0\%$ bypass and $0.0\%$ clean false alarm.}
+  \label{fig:exp1}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../sim/figures/fig2_manski_rosenbaum_phase_diagram.png}
+  \caption{\textbf{Experiment 2 (Theorem~\ref{thm:manski}).} Sharp nonparametric Manski attrition sign-reversal contour with overlaid Nasdaq Phase~II/III cohort dropout rates (left) and population $2\times 2$ Rosenbaum hidden-bias collapse curves $p_{\mathrm{RB}}(p_T,\Gamma)$ with exact critical thresholds $\Gamma^*$ (right).}
+  \label{fig:exp2}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../sim/figures/fig3_endpoint_switching_fwer_control.png}
+  \caption{\textbf{Experiment 3 (Theorem~\ref{thm:fwer}).} 500 Monte Carlo null trials showing FWER explosion under uncorrected endpoint/subgroup switching ($62.4\%$ at $M=20$) versus Frozen-Protocol Geometric Alpha-Spending holding $3.2\% < 5\%$ (left) and exact infinite-horizon budget invariance $\sum \alpha_t = \alpha_0(1-\gamma^T) < \alpha_0$ (right).}
+  \label{fig:exp3}
+\end{figure*}
+
+\subsection{Retrospective Benchmark on 24 Real Nasdaq Biotech Phase II/III Trials}
+We harvested live records on November~27, 2026 via ClinicalTrials.gov API~v2, openFDA FAERS, PubChem, ChEMBL, and RDKit across 24 iconic Nasdaq biotech Phase~II/III programs: 12 historical crashes (\texttt{SAVA}, \texttt{BIIB}, \texttt{FGEN}, \texttt{CRTX}, \texttt{AMLX}, \texttt{ICPT}, \texttt{ATHA}, \texttt{PRTA}, \texttt{NKTR}, \texttt{INCY}, \texttt{CERE}, \texttt{ALKS}; event moves $-12.6\%$ to $-83.8\%$, mean $-55.02\%$) and 12 landmark FDA approvals (\texttt{VRTX}, \texttt{REGN}, \texttt{ALNY}, \texttt{MDGL}, \texttt{KRTX}, \texttt{NBIX}, \texttt{KRYS}, \texttt{ARGX}, \texttt{MRNA}, \texttt{BPMC}, \texttt{BMRN}, \texttt{EXEL}; event moves $+7.4\%$ to $+268.1\%$, mean $+54.49\%$).
+
+To enforce \textbf{zero future leakage}, our primary \emph{Strictly Pre-Readout} evaluation filters openFDA FAERS strictly to \texttt{receivedate:[20040101 TO (readout\_year-1)1231]}, excludes ClinicalTrials.gov \texttt{overallStatus} and post-results fields, and excludes post-approval ChEMBL boxed warnings. As summarized in Table~\ref{tab:nasdaq24} and Figures~\ref{fig:exp4}--\ref{fig:exp6}:
+\begin{itemize}
+  \item \textbf{\TG{} $\SIPS$ and Hybrid $H_{0.5}$} flag \textbf{12/12 real crashes ($100.0\%$ recall)} at \textbf{0/12 false alarms ($0.0\%$)} at the Red gate ($60/100$), achieving Brier scores of $0.0501$ ($\SIPS$) and $0.0634$ ($H_{0.5}$), with a passed-portfolio mean event return of $+54.49\%$.
+  \item \textbf{Weighted $L_1$ linear aggregation} on the \emph{exact same} four pillars violates Fr\'echet's bound on $24/24$ trials and misses \textbf{4/12 crashes ($66.7\%$ recall)}---silently passing \texttt{FGEN} ($-83.0\%$), \texttt{AMLX} ($-82.2\%$), \texttt{BIIB} ($-29.2\%$), and \texttt{INCY} ($-22.9\%$), cutting passed-portfolio mean return in half to $+27.29\%$.
+  \item \textbf{Weighted $L_2$ quadratic aggregation} violates Fr\'echet's bound on $24/24$ trials and misses \texttt{FGEN} ($-83.0\%$, $91.7\%$ recall; passed return $+43.92\%$).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Strictly causal pre-readout performance across 24 real Nasdaq Phase~II/III trials (12 crashes vs.\ 12 FDA approvals) at Red gate $\tau=0.60$, plus unfiltered 2026 post-marketing comparison.}
+\label{tab:nasdaq24}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Aggregator} & \textbf{Crash Recall (/12)} & \textbf{False Alarm (/12)} & \textbf{Brier Score} & \textbf{Fr\'echet Viol.} & \textbf{Passed Ret. (\%)} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Regime A: Strictly Pre-Readout (Date-Bounded openFDA FAERS, Zero Future Leakage)}} \\
+$L_1$ Linear Mean & 66.7\% (8) & 0.0\% (0) & 0.0778 & 24 / 24 & $+27.29\%$ \\
+$L_2$ Quadratic Mean & 91.7\% (11) & 0.0\% (0) & 0.0705 & 24 / 24 & $+43.92\%$ \\
+\TG{} $\SIPS$ & \textbf{100.0\% (12)} & \textbf{0.0\% (0)} & \textbf{0.0501} & \textbf{0 / 24} & $\mathbf{+54.49\%}$ \\
+\TG{} Hybrid $H_{0.5}$ & \textbf{100.0\% (12)} & \textbf{0.0\% (0)} & 0.0634 & \textbf{0 / 24} & $\mathbf{+54.49\%}$ \\
+Noisy-OR $R_{\mathrm{OR}}$ & 100.0\% (12) & 8.3\% (1) & 0.0925 & 0 / 24 & $+54.71\%$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Regime B: Unfiltered 2026 Post-Marketing FAERS + Live Results (Confounding Audit)}} \\
+\TG{} Hybrid $H_{0.5}$ & 100.0\% (12) & 16.7\% (2) & 0.1125 & 0 / 24 & $+33.37\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../sim/figures/fig4_nasdaq_24_retrospective_benchmark.png}
+  \caption{\textbf{Experiment 4 (24 Real Nasdaq Phase~II/III Trials).} Strictly pre-readout crash recall vs.\ false alarm at Red gate $60/100$ (left) and realized single-session Nasdaq readout move (\%) vs.\ \TG{} score showing complete quadrant separation (right).}
+  \label{fig:exp4}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../sim/figures/fig5_multimodal_4pillar_nasdaq_heatmap.png}
+  \caption{\textbf{Experiment 5 (Full 24-Trial Multimodal Audit Matrix).} Per-pillar risks ($r_1$--$r_4$) contrasted with diluted $L_1$ linear means (which silently pass \texttt{FGEN}, \texttt{AMLX}, \texttt{BIIB}, and \texttt{INCY} below $60$) and \TG{} Hybrid $H_{0.5}$.}
+  \label{fig:exp5}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../sim/figures/fig6_rdkit_pfizer375_and_faers_prr.png}
+  \caption{\textbf{Experiment 6 (Live Cheminformatics \& Pharmacovigilance).} Live RDKit Wildman--Crippen cLogP vs.\ TPSA across harvested small-molecule Nasdaq trials with Pfizer 3/75 toxicity zone (left) and Haldane--Anscombe smoothed openFDA FAERS $\PRR$ sensitivity curves (right).}
+  \label{fig:exp6}
+\end{figure*}
+
+\section{Limitations, Temporal Leakage \& Responsible Use}
+Our Regime~B comparison exposes an essential empirical pitfall in pharmacovigilance backtesting: when unfiltered 2026 openFDA FAERS reports are applied retrospectively to trials completed years earlier, approved drugs treating fatal diseases (e.g., cirrhotic MASH in \texttt{MDGL} with 269 post-2024 reports, or renal cell carcinoma progression in \texttt{EXEL}) accumulate post-marketing deaths that raise false alarms from $0.0\%$ to $16.7\%$ (2/12). Strictly causal date cutoffs and disease-severity adjustment are therefore mandatory. Additionally, our 24-trial cohort serves as a transparent, reproducible benchmark rather than an exhaustive universe of all historical biotech readouts; prospective validation on upcoming Phase~III readouts (e.g., aligned with \textsc{CT Open} \cite{wang2026ctopen}) is planned next. \TG{} is strictly a statistical research and risk-auditing instrument: it provides neither investment advice nor clinical/medical diagnosis.
+
+\section{Conclusion}
+By coupling a 58-theorem, kernel-audited Lean~4.36.0 algebraic core (`0 sorry`) with live ClinicalTrials.gov API~v2, openFDA FAERS, PubChem, ChEMBL, and RDKit connectors, \TG{} bridges formal mathematical guarantees and investor-grade clinical trial due diligence. All code, Lean proofs, harvested datasets, and scripts are released under the MIT license at \href{https://github.com/fabien-pierret/trialguard-biotech}{github.com/fabien-pierret/trialguard-biotech}, with live edge auditing at \href{https://biotech.wallstreetdebug.com}{biotech.wallstreetdebug.com}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
