@@ -1,7 +1,7 @@
 # Biotech Crash Radar / TrialGuard (Clinical Trial SIPS_infinity Auditor)
 
 > Live Edge App: https://biotech.wallstreetdebug.com
-> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170, X: @SiliconDeskHQ https://x.com/SiliconDeskHQ)
 > Repository (MIT): https://github.com/fabien-pierret/trialguard-biotech
 > Documentation & Figures: https://fabien-pierret.github.io/trialguard-biotech/
 > WallStreetDebug Ecosystem: https://wallstreetdebug.com | https://audit.wallstreetdebug.com | https://evolve.wallstreetdebug.com | https://proof.wallstreetdebug.com

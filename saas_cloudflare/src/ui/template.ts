@@ -25,14 +25,18 @@ export function renderBiotechHtml(cfg: TemplateConfig): string {
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web, Python CLI",
     url: "https://biotech.wallstreetdebug.com",
+    codeRepository: cfg.GITHUB_REPO_URL,
     description:
       "Clinical trial failure radar for Nasdaq biotech investors and healthcare funds. Combines live ClinicalTrials.gov API v2, openFDA FAERS toxicity signals, PubChem/RDKit chemistry alerts, and Lean 4 verified minimax SIPS_infinity & Manski-Rosenbaum attrition bounds.",
-    author: { "@type": "Person", name: "Fabien Pierret", sameAs: cfg.ORCID_URL },
+    author: {
+      "@type": "Person",
+      name: "Fabien Pierret",
+      sameAs: [cfg.ORCID_URL, "https://github.com/fabien-pierret", "https://x.com/SiliconDeskHQ", cfg.HUB_URL],
+    },
     offers: [
-      { "@type": "Offer", name: "Free Radar Preview", price: "0", priceCurrency: "USD" },
-      { "@type": "Offer", name: "Biotech Investor Pro", price: "29", priceCurrency: "USD" },
-      { "@type": "Offer", name: "Healthcare & Quant Desk", price: "199", priceCurrency: "USD" },
-      { "@type": "Offer", name: "Institutional API & Portfolio Feed", price: "499", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Open-Source Core (MIT)", price: "0", priceCurrency: "USD" },
+      { "@type": "Offer", name: "WallStreetDebug Club Pro", price: "29", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Quant & Healthcare Desk (5 Seats)", price: "199", priceCurrency: "USD" },
     ],
   });
 
@@ -43,8 +47,21 @@ export function renderBiotechHtml(cfg: TemplateConfig): string {
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Biotech Crash Radar — Phase II/III Clinical Trial Risk Score (0–100) | WallStreetDebug</title>
 <meta name="description" content="Type any Nasdaq biotech ticker or ClinicalTrials.gov NCT ID to get a clear 0–100 Clinical Crash Risk Score with Green/Orange/Red alerts across p-hacking, dropout mirage, openFDA toxicity, and molecular risk." />
+<link rel="canonical" href="https://biotech.wallstreetdebug.com/" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/plain" title="LLMs AEO Manifest" href="/llms.txt" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://biotech.wallstreetdebug.com/" />
+<meta property="og:title" content="Biotech Crash Radar — Phase II/III Clinical Trial Risk Score (0–100)" />
+<meta property="og:description" content="Spot a Phase III biotech -80% crash before readout using live ClinicalTrials.gov v2, openFDA FAERS, PubChem &amp; Manski-Rosenbaum bounds." />
+<meta property="og:image" content="https://biotech.wallstreetdebug.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@SiliconDeskHQ" />
+<meta name="twitter:title" content="Biotech Crash Radar — Phase II/III Clinical Trial Risk Score (0–100)" />
+<meta name="twitter:description" content="Live ClinicalTrials.gov v2 + openFDA FAERS + PubChem &amp; Lean 4 verified minimax crash scorer for Nasdaq biotech trials." />
+<meta name="twitter:image" content="https://biotech.wallstreetdebug.com/og-image.png" />
 <script type="application/ld+json">${jsonLd}</script>
 <style>
   :root {
@@ -245,39 +262,39 @@ export function renderBiotechHtml(cfg: TemplateConfig): string {
     <div class="pricing">
       <div class="plan">
         <div>
-          <h3>Biotech Investor Pro</h3>
+          <h3>Open-Source Core (MIT)</h3>
+          <div class="price">$0<span> / forever</span></div>
+          <ul>
+            <li>Live ClinicalTrials.gov v2 + openFDA FAERS + PubChem crash score</li>
+            <li>24 tracked Nasdaq Phase II/III benchmark trials &amp; Manski calculator</li>
+            <li>Open-source Python SDK &amp; 58 Lean 4.36.0 machine-checked theorems</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="${cfg.GITHUB_REPO_URL}" target="_blank" rel="noopener">View GitHub Repo (MIT)</a>
+      </div>
+      <div class="plan featured">
+        <div>
+          <h3>WallStreetDebug Club Pro</h3>
           <div class="price">$29<span> / month</span></div>
           <ul>
             <li>Unlimited live ClinicalTrials.gov + openFDA + PubChem crash scans</li>
             <li>Pre-readout Phase II/III catalyst watchlist &amp; Manski–Rosenbaum audit</li>
-            <li>Full access across the WallStreetDebug Suite (Biotech, Audit, Evolve, Proof)</li>
+            <li>Full access across the WallStreetDebug Suite (Biotech, Audit, Evolve, Proof, PQ)</li>
           </ul>
         </div>
-        <a class="btn btn-outline" href="${cfg.STRIPE_PRO_MONTHLY_URL}" target="_blank" rel="noopener">Start Pro ($29/mo)</a>
-      </div>
-      <div class="plan featured">
-        <div>
-          <h3>Healthcare &amp; Quant Desk</h3>
-          <div class="price">$199<span> / month</span></div>
-          <ul>
-            <li>5-seat fund license + full JSON REST API access (<code>/api/audit</code>)</li>
-            <li>Automated weekly Phase III protocol-amendment &amp; FAERS PRR alerts</li>
-            <li>MIT Python SDK (<code>trialguard</code>) + RDKit PAINS/Brenk &amp; AlphaGenome AVI bridge</li>
-          </ul>
-        </div>
-        <a class="btn btn-primary" href="${cfg.STRIPE_DESK_MONTHLY_URL}" target="_blank" rel="noopener">Start Desk ($199/mo)</a>
+        <a class="btn btn-primary" href="${cfg.STRIPE_PRO_MONTHLY_URL}" target="_blank" rel="noopener">Start Club Pro ($29/mo)</a>
       </div>
       <div class="plan">
         <div>
-          <h3>Institutional API &amp; Custom Feed</h3>
-          <div class="price">$499<span> / month</span></div>
+          <h3>Quant Desk (5 Seats)</h3>
+          <div class="price">$199<span> / month</span></div>
           <ul>
-            <li>Dedicated portfolio-wide Phase II/III FDA PDUFA surveillance feed</li>
-            <li>Custom Lean 4 audit receipts &amp; private AlphaGenome target-variant runs</li>
-            <li>Direct researcher onboarding &amp; priority catalyst deep-dives</li>
+            <li>5-seat fund license + full JSON REST API access (<code>/api/audit</code>)</li>
+            <li>Automated Phase II/III protocol-amendment &amp; FAERS PRR surveillance</li>
+            <li>MIT Python SDK (<code>trialguard</code>) + RDKit PAINS/Brenk &amp; AlphaGenome AVI bridge</li>
           </ul>
         </div>
-        <a class="btn btn-outline" href="${cfg.GUMROAD_SUBSCRIBE_URL}" target="_blank" rel="noopener">Request Institutional Access</a>
+        <a class="btn btn-outline" href="${cfg.STRIPE_DESK_MONTHLY_URL}" target="_blank" rel="noopener">Start Quant Desk ($199/mo)</a>
       </div>
     </div>
   </section>
@@ -288,8 +305,11 @@ export function renderBiotechHtml(cfg: TemplateConfig): string {
     </div>
     <div>
       Built by <strong>Fabien Pierret</strong> (<a href="${cfg.ORCID_URL}" target="_blank" rel="noopener">ORCID 0009-0001-1223-2170</a>) ·
-      <a href="${cfg.GITHUB_REPO_URL}" target="_blank" rel="noopener">MIT Code &amp; Lean 4 Proofs</a> ·
-      <a href="${cfg.PAGES_URL}" target="_blank" rel="noopener">Preprint &amp; 300 DPI Figures</a> ·
+      <a href="${cfg.HUB_URL}" target="_blank" rel="noopener">WallStreetDebug Hub</a> ·
+      <a href="${cfg.GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub (MIT)</a> ·
+      <a href="https://x.com/SiliconDeskHQ" target="_blank" rel="noopener">@SiliconDeskHQ</a> ·
+      <a href="${cfg.PAGES_URL}" target="_blank" rel="noopener">Preprint &amp; Figures</a> ·
+      <a href="/llms.txt">llms.txt</a> ·
       v${cfg.APP_VERSION}
     </div>
   </footer>

@@ -4,7 +4,7 @@
  * Live Edge Integrations: ClinicalTrials.gov REST API v2 + openFDA FAERS + PubChem PUG REST
  */
 
-import { CLIENT_BUNDLE_JS, LLMS_TXT } from "./generated/assets.ts";
+import { CLIENT_BUNDLE_JS, LLMS_TXT, OG_IMAGE_B64 } from "./generated/assets.ts";
 import { NASDAQ_COHORT, lookupCohort } from "./data/cohort.ts";
 import {
   aggregateTrialVerdict,
@@ -43,11 +43,40 @@ const STRICT_CSP =
 
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#090d16"/><circle cx="32" cy="32" r="22" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="9 5"/><circle cx="32" cy="32" r="11" fill="none" stroke="#ef4444" stroke-width="3.5"/><circle cx="32" cy="32" r="4" fill="#10b981"/></svg>`;
 
+const OG_IMAGE_BYTES = Uint8Array.from(atob(OG_IMAGE_B64), (c) => c.charCodeAt(0));
+
+const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://biotech.wallstreetdebug.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+
 const SEVERE_KEYWORDS = [
   "HEPAT", "LIVER", "TRANSAMINASE", "AMYLOID RELATED IMAGING", "CEREBRAL OEDEMA",
   "CARDIAC", "QT PROLONG", "MYOCARDITIS", "NEUTROPENIA", "DEATH", "FATAL",
   "SEPSIS", "ANAPHYLAXIS", "CAPILLARY LEAK", "CYTOKINE RELEASE",
 ];
+
+function finalizeResponse(request: Request, response: Response): Response {
+  const url = new URL(request.url);
+  const isWorkersDev = url.hostname.endsWith(".workers.dev");
+  const isHead = request.method === "HEAD";
+  if (!isWorkersDev && !isHead) return response;
+  const headers = new Headers(response.headers);
+  if (isWorkersDev) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return new Response(isHead ? null : response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -55,7 +84,7 @@ function jsonResponse(body: unknown, status = 200): Response {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       ...SECURITY_HEADERS,
     },
@@ -225,85 +254,110 @@ async function fetchLivePubChem(chemName: string) {
 
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
-    const url = new URL(request.url);
-    const path = url.pathname;
+    const resp = await handleRequest(request, env);
+    return finalizeResponse(request, resp);
+  },
+};
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-        },
-      });
-    }
+async function handleRequest(request: Request, env: WorkerEnv): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname;
 
-    if (request.method === "GET" && (path === "/" || path === "/index.html")) {
-      const html = renderBiotechHtml({
-        APP_VERSION: env.APP_VERSION ?? "0.1.0",
-        HUB_URL: env.HUB_URL ?? "https://wallstreetdebug.com",
-        AUDIT_URL: env.AUDIT_URL ?? "https://audit.wallstreetdebug.com",
-        EVOLVE_URL: env.EVOLVE_URL ?? "https://evolve.wallstreetdebug.com",
-        PROOF_URL: env.PROOF_URL ?? "https://proof.wallstreetdebug.com",
-        STRIPE_PRO_MONTHLY_URL: env.STRIPE_PRO_MONTHLY_URL ?? "https://buy.stripe.com/00w00j4Mu3hn2Gk5pk5c401",
-        STRIPE_DESK_MONTHLY_URL: env.STRIPE_DESK_MONTHLY_URL ?? "https://buy.stripe.com/6oUbJ192K4lrft67xs5c402",
-        GUMROAD_SUBSCRIBE_URL: env.GUMROAD_SUBSCRIBE_URL ?? "https://fabienpierret.gumroad.com/subscribe",
-        GITHUB_REPO_URL: env.GITHUB_REPO_URL ?? "https://github.com/fabien-pierret/trialguard-biotech",
-        PAGES_URL: env.PAGES_URL ?? "https://fabien-pierret.github.io/trialguard-biotech/",
-        ORCID_URL: env.ORCID_URL ?? "https://orcid.org/0009-0001-1223-2170",
-      });
-      return new Response(html, {
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+      },
+    });
+  }
+
+  const isGetOrHead = request.method === "GET" || request.method === "HEAD";
+
+  if (isGetOrHead && (path === "/" || path === "/index.html")) {
+    const html = renderBiotechHtml({
+      APP_VERSION: env.APP_VERSION ?? "0.1.0",
+      HUB_URL: env.HUB_URL ?? "https://wallstreetdebug.com",
+      AUDIT_URL: env.AUDIT_URL ?? "https://audit.wallstreetdebug.com",
+      EVOLVE_URL: env.EVOLVE_URL ?? "https://evolve.wallstreetdebug.com",
+      PROOF_URL: env.PROOF_URL ?? "https://proof.wallstreetdebug.com",
+      STRIPE_PRO_MONTHLY_URL: env.STRIPE_PRO_MONTHLY_URL ?? "https://buy.stripe.com/00w00j4Mu3hn2Gk5pk5c401",
+      STRIPE_DESK_MONTHLY_URL: env.STRIPE_DESK_MONTHLY_URL ?? "https://buy.stripe.com/6oUbJ192K4lrft67xs5c402",
+      GUMROAD_SUBSCRIBE_URL: env.GUMROAD_SUBSCRIBE_URL ?? "https://fabienpierret.gumroad.com/subscribe",
+      GITHUB_REPO_URL: env.GITHUB_REPO_URL ?? "https://github.com/fabien-pierret/trialguard-biotech",
+      PAGES_URL: env.PAGES_URL ?? "https://fabien-pierret.github.io/trialguard-biotech/",
+      ORCID_URL: env.ORCID_URL ?? "https://orcid.org/0009-0001-1223-2170",
+    });
+    return new Response(html, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Security-Policy": STRICT_CSP,
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
+
+  if (isGetOrHead && path === "/app.js") {
+    return new Response(CLIENT_BUNDLE_JS, {
+      status: 200,
+      headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=300", ...SECURITY_HEADERS },
+    });
+  }
+
+  if (isGetOrHead && path === "/favicon.svg") {
+    return new Response(FAVICON_SVG, {
+      status: 200,
+      headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS },
+    });
+  }
+
+  if (isGetOrHead && path === "/og-image.png") {
+    return new Response(OG_IMAGE_BYTES, {
+      status: 200,
+      headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS },
+    });
+  }
+
+  if (isGetOrHead && path === "/sitemap.xml") {
+    return new Response(SITEMAP_XML, {
+      status: 200,
+      headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SECURITY_HEADERS },
+    });
+  }
+
+  if (isGetOrHead && path === "/llms.txt") {
+    return new Response(LLMS_TXT, {
+      status: 200,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300", ...SECURITY_HEADERS },
+    });
+  }
+
+  if (isGetOrHead && path === "/robots.txt") {
+    return new Response(
+      "User-agent: *\nAllow: /\n# AI context: https://biotech.wallstreetdebug.com/llms.txt\nSitemap: https://biotech.wallstreetdebug.com/sitemap.xml\n",
+      {
         status: 200,
-        headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "Content-Security-Policy": STRICT_CSP,
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS },
+      }
+    );
+  }
 
-    if (request.method === "GET" && path === "/app.js") {
-      return new Response(CLIENT_BUNDLE_JS, {
-        status: 200,
-        headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=300", ...SECURITY_HEADERS },
-      });
-    }
+  if (isGetOrHead && path === "/api/health") {
+    return jsonResponse({
+      status: "ok",
+      service: "biotech-trialguard-radar",
+      version: env.APP_VERSION ?? "0.1.0",
+      lean4_theorems: 58,
+      lean4_sorry: 0,
+      curated_nasdaq_trials: NASDAQ_COHORT.length,
+      live_apis: ["ClinicalTrials.gov API v2", "openFDA FAERS", "PubChem PUG REST"],
+    });
+  }
 
-    if (request.method === "GET" && path === "/favicon.svg") {
-      return new Response(FAVICON_SVG, {
-        status: 200,
-        headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS },
-      });
-    }
-
-    if (request.method === "GET" && path === "/llms.txt") {
-      return new Response(LLMS_TXT, {
-        status: 200,
-        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300", ...SECURITY_HEADERS },
-      });
-    }
-
-    if (request.method === "GET" && path === "/robots.txt") {
-      return new Response("User-agent: *\nAllow: /\nSitemap: https://biotech.wallstreetdebug.com/llms.txt\n", {
-        status: 200,
-        headers: { "Content-Type": "text/plain; charset=utf-8", ...SECURITY_HEADERS },
-      });
-    }
-
-    if (request.method === "GET" && path === "/api/health") {
-      return jsonResponse({
-        status: "ok",
-        service: "biotech-trialguard-radar",
-        version: env.APP_VERSION ?? "0.1.0",
-        lean4_theorems: 58,
-        lean4_sorry: 0,
-        curated_nasdaq_trials: NASDAQ_COHORT.length,
-        live_apis: ["ClinicalTrials.gov API v2", "openFDA FAERS", "PubChem PUG REST"],
-      });
-    }
-
-    if (request.method === "GET" && path === "/api/cohort") {
+  if (isGetOrHead && path === "/api/cohort") {
       return jsonResponse({
         count: NASDAQ_COHORT.length,
         trials: NASDAQ_COHORT.map((t) => ({
@@ -449,5 +503,4 @@ export default {
     }
 
     return jsonResponse({ error: "Not found" }, 404);
-  },
-};
+}
